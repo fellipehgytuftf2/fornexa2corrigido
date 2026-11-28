@@ -37,6 +37,8 @@ interface AtributoFaltando {
   /** number_unit, number, boolean ou string, como o Mercado Livre declara. */
   tipo: string;
   unidades: string[];
+  /** Valor já sugerido (medidas típicas da categoria no Mercado Livre). */
+  sugestao?: string;
 }
 
 /** Onde o imposto escolhido fica guardado entre um anúncio e outro. */
@@ -716,7 +718,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
         setValoresDosAtributos((atuais) => {
           const novos = { ...atuais };
           for (const atributo of lista) {
-            novos[atributo.id] ??= { numero: '', unidade: atributo.unidades[0] ?? '', texto: '' };
+            novos[atributo.id] ??= { numero: atributo.sugestao ?? '', unidade: atributo.unidades[0] ?? '', texto: '' };
           }
           return novos;
         });
@@ -903,6 +905,12 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
                 <p className="mt-1 text-xs text-amber-800/80 dark:text-amber-200/80">
                   Confira na embalagem, na descrição ou com o fornecedor. Informação errada no anúncio engana o comprador.
                 </p>
+                {atributosFaltando.some((atributo) => atributo.id.startsWith('SELLER_PACKAGE_')) && (
+                  <p className="mt-1 text-xs text-amber-800/80 dark:text-amber-200/80">
+                    O fornecedor não informou as medidas da embalagem. Já deixamos as medidas típicas desta categoria no
+                    Mercado Livre — ajuste se a caixa for maior ou mais pesada, porque o frete é cobrado por elas.
+                  </p>
+                )}
 
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   {atributosFaltando.map((atributo) => {

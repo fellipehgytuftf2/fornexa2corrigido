@@ -1264,6 +1264,8 @@ Deno.serve(async (req: Request) => {
       nome: string;
       tipo: string;
       unidades: string[];
+      /** Valor já sugerido na caixa (medidas típicas da categoria). */
+      sugestao?: string;
     }> = [];
 
     const informados = body.atributos_informados ?? {};
@@ -1417,6 +1419,55 @@ Deno.serve(async (req: Request) => {
         { id: "SELLER_PACKAGE_LENGTH", value_name: `${comprimentoDaEmbalagem} cm` },
         { id: "SELLER_PACKAGE_WEIGHT", value_name: `${pesoDaEmbalagem} g` }
       );
+    } else {
+      /**
+       * O fornecedor não publicou a medida (74 produtos em 28/11/2026, como o
+       * "Robô Inteligente Infantil", que nem página pública tem na MS
+       * Digital). Antes isso virava erro vermelho sem saída. Agora vira as
+       * quatro perguntas da caixa amarela, já preenchidas com as medidas
+       * típicas da categoria que o próprio Mercado Livre usa — o vendedor
+       * confere e publica com um clique.
+       */
+      const medidasPedidas = [
+        { id: "SELLER_PACKAGE_HEIGHT", nome: "Altura da embalagem", unidade: "cm", chave: "height" },
+        { id: "SELLER_PACKAGE_WIDTH", nome: "Largura da embalagem", unidade: "cm", chave: "width" },
+        { id: "SELLER_PACKAGE_LENGTH", nome: "Comprimento da embalagem", unidade: "cm", chave: "length" },
+        { id: "SELLER_PACKAGE_WEIGHT", nome: "Peso com a embalagem", unidade: "g", chave: "weight" },
+      ];
+
+      const informadasPeloVendedor = medidasPedidas.map((medida) => {
+        const numero = parseFloat(String(informados[medida.id] ?? "").replace(",", "."));
+        return Number.isFinite(numero) && numero > 0 ? numero : null;
+      });
+
+      if (informadasPeloVendedor.every((numero) => numero !== null)) {
+        medidasPedidas.forEach((medida, i) => {
+          itemAttributes.push({ id: medida.id, value_name: `${informadasPeloVendedor[i]} ${medida.unidade}` });
+        });
+      } else {
+        let tipicas: Record<string, unknown> = {};
+        try {
+          const resposta = await fetch(
+            `https://api.mercadolibre.com/categories/${categoryId}/shipping_preferences`,
+            { headers: { Authorization: `Bearer ${accessToken}` } }
+          );
+          if (resposta.ok) tipicas = (await resposta.json())?.dimensions ?? {};
+        } catch {
+          // Sem sugestão, a caixa só aparece vazia.
+        }
+
+        for (const medida of medidasPedidas) {
+          const tipica = Number(tipicas[medida.chave]);
+          unresolvedRequiredAttributes.push(medida.nome);
+          atributosFaltando.push({
+            id: medida.id,
+            nome: medida.nome,
+            tipo: "number_unit",
+            unidades: [medida.unidade],
+            ...(Number.isFinite(tipica) && tipica > 0 ? { sugestao: String(Math.round(tipica)) } : {}),
+          });
+        }
+      }
     }
 
     if (unresolvedRequiredAttributes.length > 0) {
