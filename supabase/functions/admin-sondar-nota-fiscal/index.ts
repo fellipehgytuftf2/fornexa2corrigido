@@ -5,8 +5,8 @@
 //
 // POR QUE
 //
-// Vendedor pessoa física emite DC-e, e o FORNEXA já busca e entrega o DACE ao
-// fornecedor junto da etiqueta. Vendedor PJ emite NF-e — e disso o FORNEXA não
+// Vendedor pessoa física emite DC-e, e o FullEstoque já busca e entrega o DACE ao
+// fornecedor junto da etiqueta. Vendedor PJ emite NF-e — e disso o FullEstoque não
 // sabe nada. Na prática, a caixa de um PJ sai do galpão sem o documento
 // fiscal, ou o vendedor manda por fora, por WhatsApp.
 //
@@ -112,7 +112,7 @@ Deno.serve(async (req: Request) => {
   const pedido = (pedidos ?? [])[0];
 
   if (!pedido) {
-    return json({ error: 'Nenhum pedido com esse número no FORNEXA.' }, 404);
+    return json({ error: 'Nenhum pedido com esse número no FullEstoque.' }, 404);
   }
 
   const { data: conexao } = await admin

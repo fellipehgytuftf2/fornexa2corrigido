@@ -29,7 +29,7 @@ export default function Sidebar() {
     <aside className="hidden lg:flex w-72 min-h-screen bg-white dark:bg-navy-900 border-r border-gray-200 dark:border-navy-700 flex-col">
       <div className="p-6 border-b border-gray-200 dark:border-navy-700">
         <h1 className="text-xl font-bold text-navy-900 dark:text-white">
-          FORNEXA
+          FullEstoque
         </h1>
 
         <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">

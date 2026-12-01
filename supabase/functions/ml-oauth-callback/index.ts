@@ -1,10 +1,10 @@
 // ============================================================================
-// FORNEXA — ml-oauth-callback
+// FullEstoque — ml-oauth-callback
 // ============================================================================
 // Objetivo: receber o "code" que o Mercado Livre manda depois que o vendedor
 // autoriza o app, trocar esse code por access_token/refresh_token, e salvar
 // tudo em ml_connections. No final, redireciona o navegador de volta para
-// o front-end da FORNEXA.
+// o front-end da FullEstoque.
 //
 // Esta função é chamada DIRETO pelo navegador (redirecionamento do ML),
 // não pelo supabase.functions.invoke() — por isso não tem Authorization
@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
 
   // O state só é aceito se tiver sido assinado por ml-oauth-start para este
   // vendedor específico — sem isso, qualquer um poderia forjar state=<uuid
-  // de outra pessoa> e vincular sua própria conta ML à conta FORNEXA da
+  // de outra pessoa> e vincular sua própria conta ML à conta FullEstoque da
   // vítima (CSRF de conexão de conta). Ver _shared/estadoOAuth.ts.
   const vendedorId = await conferirEstado(state);
 
@@ -104,14 +104,14 @@ Deno.serve(async (req: Request) => {
 
     const expiresAt = new Date(Date.now() + expires_in * 1000).toISOString();
 
-    // 3. Uma conta do Mercado Livre pertence a UMA conta do FORNEXA.
+    // 3. Uma conta do Mercado Livre pertence a UMA conta do FullEstoque.
     //
     // Achado em 22/09/2026: a conta 476651130 estava ligada a TRES contas do
-    // FORNEXA ao mesmo tempo, com 143 anuncios publicados entre elas. Isso
+    // FullEstoque ao mesmo tempo, com 143 anuncios publicados entre elas. Isso
     // quebra o recebimento de venda: o ml-webhook-receiver procura a conexao
     // por `external_account_id` com `maybeSingle()`, que da erro quando acha
     // mais de uma linha — e a venda nao entra, com a mensagem enganosa de
-    // "Nenhuma conexao FORNEXA encontrada".
+    // "Nenhuma conexao FullEstoque encontrada".
     //
     // Nao da para escolher sozinho de quem e a venda, entao a porta fecha
     // aqui, na hora de conectar.
@@ -125,7 +125,7 @@ Deno.serve(async (req: Request) => {
     if (jaLigadaAOutraConta && jaLigadaAOutraConta.length > 0) {
       await supabase.from("log_integracao_ml").insert({
         contexto: "ml-oauth-callback",
-        mensagem: "Conta do Mercado Livre já ligada a outra conta do FORNEXA",
+        mensagem: "Conta do Mercado Livre já ligada a outra conta do FullEstoque",
         detalhes: { ml_user_id: String(mlUserId), tentou_ligar_em: vendedorId },
       });
 

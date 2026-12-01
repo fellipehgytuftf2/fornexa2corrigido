@@ -59,7 +59,7 @@ export default function SupplierLogin() {
 
       setLoading(false);
       setErrorMessage(
-        'Esta conta não é de fornecedor. Se você vende pelo FORNEXA, use a tela de login do vendedor.'
+        'Esta conta não é de fornecedor. Se você vende pelo FullEstoque, use a tela de login do vendedor.'
       );
       return;
     }
@@ -108,7 +108,7 @@ export default function SupplierLogin() {
 
           <div>
             <p className="text-white font-display font-semibold text-lg leading-none tracking-tight">
-              FORNEXA
+              FullEstoque
             </p>
 
             <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mt-1.5">
@@ -222,7 +222,7 @@ export default function SupplierLogin() {
         <div className="lgn-rule mt-10" />
 
         <p className="text-sm text-slate-500 mt-6">
-          O acesso é criado pela equipe do FORNEXA. Não recebeu sua senha? Fale com
+          O acesso é criado pela equipe do FullEstoque. Não recebeu sua senha? Fale com
           quem cuida do seu cadastro.
         </p>
 

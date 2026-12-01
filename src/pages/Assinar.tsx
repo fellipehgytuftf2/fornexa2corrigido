@@ -41,7 +41,7 @@ export default function Assinar() {
       return null;
     }
 
-    // Fornecedor não compra plano: quem paga o FORNEXA é o vendedor. Sem isto
+    // Fornecedor não compra plano: quem paga o FullEstoque é o vendedor. Sem isto
     // ele veria uma tela de venda que não faz sentido para ele.
     const fornecedor = await fetchSupplierAccount(usuario.id);
 
@@ -156,7 +156,7 @@ export default function Assinar() {
             </div>
 
             <span className="text-white font-display font-semibold text-lg tracking-tight">
-              FORNEXA
+              FullEstoque
             </span>
           </div>
 

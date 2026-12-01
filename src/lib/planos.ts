@@ -139,7 +139,7 @@ export function motivoDoBloqueio(perfil: PerfilDePlano | null | undefined): stri
     return 'Sua compra foi reembolsada, então o acesso foi encerrado.';
   }
 
-  return 'Escolha um plano para liberar seu acesso ao FORNEXA.';
+  return 'Escolha um plano para liberar seu acesso ao FullEstoque.';
 }
 
 /**
@@ -194,9 +194,9 @@ const CHAVE_AFILIADO_NO_NAVEGADOR = 'fornexa_afiliado';
  * Onde o código do afiliado fica guardado: só na aba desta visita.
  *
  * Antes ficava no localStorage, que não expira. Quem entrasse UMA vez por
- * fornexa.site/fulano ficava preso ao checkout do fulano para sempre — inclusive
+ * fullestoque.com.br/fulano ficava preso ao checkout do fulano para sempre — inclusive
  * ao voltar dias depois pelo endereço principal. Foi assim que uma compra feita
- * pelo link principal da FORNEXA caiu como venda de afiliada (50% a menos).
+ * pelo link principal da FullEstoque caiu como venda de afiliada (50% a menos).
  *
  * Agora a indicação vale da página do afiliado até o pagamento, na mesma aba.
  * Fechou a aba ou entrou pelo endereço principal, o checkout é o da casa.
@@ -213,7 +213,7 @@ function armazenamento(): Storage | null {
  * Guarda o código de quem indicou, para sobreviver à navegação dentro da
  * visita (da página do afiliado para /planos, /register etc.).
  *
- * `codigoDaRota` vem de um link tipo fornexa.site/joao (o formato que o
+ * `codigoDaRota` vem de um link tipo fullestoque.com.br/joao (o formato que o
  * afiliado divulga); `?ref=` continua valendo também, pra quem monta o link
  * na mão. Sem nenhum dos dois, não grava nada.
  */
@@ -281,7 +281,7 @@ const CHECKOUTS_DA_CASA = [checkoutBasico, checkoutPremium, checkoutBasicoAntigo
  * O link da casa colado no cadastro de um afiliado.
  *
  * NÃO basta o checkout ser o mesmo. O link do afiliado é o MESMO checkout da
- * FORNEXA com o `?code=` dele no fim -- é assim que a Applyfy sabe a quem
+ * FullEstoque com o `?code=` dele no fim -- é assim que a Applyfy sabe a quem
  * creditar. Comparar só o trecho `/checkout/<id>`, como se fazia aqui,
  * recusava todo link de afiliado como se fosse o da casa.
  *

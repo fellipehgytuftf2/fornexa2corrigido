@@ -255,7 +255,7 @@ export default function EnderecoDoFornecedor() {
         suas encomendas saem do galpão do fornecedor, não da sua casa.
       </p>
 
-      {/* A conferência, e não o aviso, é o que salva: o FORNEXA lê o CEP que o
+      {/* A conferência, e não o aviso, é o que salva: o FullEstoque lê o CEP que o
           Mercado Livre tem hoje como origem e compara. Sem isso o erro só
           apareceria na primeira etiqueta impressa — quando já não dá para
           mudar aquele envio. */}

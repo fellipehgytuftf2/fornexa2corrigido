@@ -1,4 +1,39 @@
 {
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fornexa.site"
+        }
+      ],
+      "destination": "https://fullestoque.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.fornexa.site"
+        }
+      ],
+      "destination": "https://fullestoque.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.fullestoque.com.br"
+        }
+      ],
+      "destination": "https://fullestoque.com.br/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
@@ -6,10 +41,18 @@
     }
   ],
   "crons": [
-    { "path": "/api/ms-digital-sync", "schedule": "0 3 * * *" },
-    { "path": "/api/ms-digital-sync", "schedule": "0 15 * * *" }
+    {
+      "path": "/api/ms-digital-sync",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/ms-digital-sync",
+      "schedule": "0 15 * * *"
+    }
   ],
   "functions": {
-    "api/ms-digital-sync.js": { "maxDuration": 60 }
+    "api/ms-digital-sync.js": {
+      "maxDuration": 60
+    }
   }
 }

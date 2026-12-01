@@ -231,7 +231,7 @@ function Cartao({
   const salvar = () => {
     if ([basico, premium].some((url) => url.trim() && ehCheckoutDaCasa(url))) {
       setErro(
-        'Esse é o checkout da própria FORNEXA, não um criado para este afiliado. Cole o link que a Applyfy gerou na conta dele.'
+        'Esse é o checkout da própria FullEstoque, não um criado para este afiliado. Cole o link que a Applyfy gerou na conta dele.'
       );
       return;
     }
@@ -521,7 +521,7 @@ function NovoAfiliado({ aoCriar }: { aoCriar: () => void }) {
   const criar = async () => {
     if ([basico, premium].some((url) => url.trim() && ehCheckoutDaCasa(url))) {
       setErro(
-        'Esse é o checkout da própria FORNEXA, não um criado para este afiliado. Cole o link que a Applyfy gerou na conta dele.'
+        'Esse é o checkout da própria FullEstoque, não um criado para este afiliado. Cole o link que a Applyfy gerou na conta dele.'
       );
       return;
     }
@@ -586,7 +586,7 @@ function NovoAfiliado({ aoCriar }: { aoCriar: () => void }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="text-xs text-gray-500 dark:text-slate-400 mb-1 block">
-            E-mail da conta dele na FORNEXA
+            E-mail da conta dele na FullEstoque
           </label>
           <input
             type="email"
@@ -693,7 +693,7 @@ function NovoAfiliado({ aoCriar }: { aoCriar: () => void }) {
       </div>
 
       <p className="text-xs text-gray-500 dark:text-slate-400 mt-2">
-        A pessoa precisa já ter conta na FORNEXA — o afiliado fica preso à conta dela.
+        A pessoa precisa já ter conta na FullEstoque — o afiliado fica preso à conta dela.
       </p>
 
       {erro && (
@@ -764,7 +764,7 @@ export default function GerenciarAfiliados() {
           <div>
             <h2 className="text-xl font-bold text-navy-900 dark:text-white">Afiliados</h2>
             <p className="text-sm text-gray-500 dark:text-slate-400">
-              Quem divulga a FORNEXA, com o link, os checkouts e o código de cada um.
+              Quem divulga a FullEstoque, com o link, os checkouts e o código de cada um.
             </p>
           </div>
         </div>

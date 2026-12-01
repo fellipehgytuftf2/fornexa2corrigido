@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — ml-publish-product
+// FullEstoque — ml-publish-product
 // ============================================================================
 // Objetivo: publicar um anúncio DE VERDADE no Mercado Livre via API oficial,
 // a partir dos dados de um produto do catálogo + margem definida pelo
@@ -388,7 +388,7 @@ interface PublishBody {
   listing_type_id?: string;
   /**
    * Valores que o próprio vendedor informou para atributos obrigatórios que a
-   * FORNEXA não sabe preencher (idade mínima, quantidade de peças...), por id
+   * FullEstoque não sabe preencher (idade mínima, quantidade de peças...), por id
    * do atributo: { MIN_RECOMMENDED_AGE: "3 anos" }. Chega na segunda tentativa,
    * depois de a função devolver `atributos_faltando` e a tela perguntar.
    */
@@ -442,7 +442,7 @@ function nomeDoTipoDeAnuncio(tipo: { id: string; name?: string }): string {
 
 // Traduz erros conhecidos e recorrentes da API do Mercado Livre em mensagens
 // amigáveis para o vendedor, já indicando o que fazer. Cobre casos que
-// acontecem na conta do vendedor (não são bugs do FORNEXA) e que, sem essa
+// acontecem na conta do vendedor (não são bugs do FullEstoque) e que, sem essa
 // tradução, apareceriam como um erro genérico e confuso.
 function traduzirErroMercadoLivre(itemData: any): string | null {
   const message = itemData?.message ?? "";
@@ -455,7 +455,7 @@ function traduzirErroMercadoLivre(itemData: any): string | null {
   }
 
   if (/seller_package/.test(causeCodes) || /seller_package/.test(causeMessages) || /seller_package/.test(message)) {
-    return "Este produto ainda não tem as medidas da embalagem (altura, largura, comprimento e peso), e o Mercado Livre não cria o anúncio sem elas. Elas vêm do fornecedor na sincronização do catálogo, que roda duas vezes por dia — se o produto é novo, tente de novo depois da próxima rodada. Se continuar, avise o suporte do FORNEXA com o nome do produto: significa que o fornecedor não publicou a medida.";
+    return "Este produto ainda não tem as medidas da embalagem (altura, largura, comprimento e peso), e o Mercado Livre não cria o anúncio sem elas. Elas vêm do fornecedor na sincronização do catálogo, que roda duas vezes por dia — se o produto é novo, tente de novo depois da próxima rodada. Se continuar, avise o suporte do FullEstoque com o nome do produto: significa que o fornecedor não publicou a medida.";
   }
 
   if (causeCodes.includes("address_pending")) {
@@ -492,7 +492,7 @@ function traduzirErroMercadoLivre(itemData: any): string | null {
   // O nome do campo faltando vem no texto da causa, nao em `message` — la
   // chega so "body.required_fields".
   if (causeCodes.includes("body.required_fields") && causeMessages.includes("family_name")) {
-    return "O Mercado Livre mudou como esta categoria recebe o nome do anúncio e recusou as duas formas conhecidas. Avise o suporte do FORNEXA com o texto técnico abaixo.";
+    return "O Mercado Livre mudou como esta categoria recebe o nome do anúncio e recusou as duas formas conhecidas. Avise o suporte do FullEstoque com o texto técnico abaixo.";
   }
 
   if (causeCodes.includes("item.available_quantity")) {
@@ -606,7 +606,7 @@ Deno.serve(async (req: Request) => {
 
     // 1.5 Verifica se este usuário é admin (coluna role já existente em
     // profiles). Só para role === 'admin', o título do anúncio recebe um
-    // prefixo de aviso de teste — clientes reais do FORNEXA (role 'user')
+    // prefixo de aviso de teste — clientes reais do FullEstoque (role 'user')
     // nunca são afetados por isso.
     const { data: profileData, error: profileError } = await supabase
       .from("profiles")
@@ -636,7 +636,7 @@ Deno.serve(async (req: Request) => {
     //     autorização, quando o pacote volta sem dono, quando o Flex empaca por
     //     cadastro — em todas, alguém precisa falar com ele em minutos.
     //
-    //     Sem telefone, a única saída é esperar o vendedor abrir o FORNEXA. Em
+    //     Sem telefone, a única saída é esperar o vendedor abrir o FullEstoque. Em
     //     30/09/2026 isso custou um produto inteiro: o motorista veio duas
     //     vezes e foi embora.
     //
@@ -744,8 +744,8 @@ Deno.serve(async (req: Request) => {
         tarefas.length > 0
           ? "O Mercado Livre ainda não liberou esta conta para vender. Falta " +
             tarefas.join("; e ") +
-            ". Pessoa física com CPF pode vender: só abra CNPJ se o próprio Mercado Livre pedir. Em Integrações, no FORNEXA, a lista completa aparece com o passo a passo."
-          : "O Mercado Livre ainda não liberou esta conta para vender. Abra Integrações no FORNEXA para ver a lista do que falta resolver na sua conta.";
+            ". Pessoa física com CPF pode vender: só abra CNPJ se o próprio Mercado Livre pedir. Em Integrações, no FullEstoque, a lista completa aparece com o passo a passo."
+          : "O Mercado Livre ainda não liberou esta conta para vender. Abra Integrações no FullEstoque para ver a lista do que falta resolver na sua conta.";
 
       return new Response(
         JSON.stringify({ error: mensagem, ml_status_codes: codes }),
@@ -1483,7 +1483,7 @@ Deno.serve(async (req: Request) => {
       });
       return new Response(
         JSON.stringify({
-          error: `O Mercado Livre pede um dado deste produto que a FORNEXA não tem: ${unresolvedRequiredAttributes.join(", ")}. Confira na embalagem ou com o fornecedor e informe para publicar.`,
+          error: `O Mercado Livre pede um dado deste produto que a FullEstoque não tem: ${unresolvedRequiredAttributes.join(", ")}. Confira na embalagem ou com o fornecedor e informe para publicar.`,
           atributos_faltando: atributosFaltando,
         }),
         { status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -1492,7 +1492,7 @@ Deno.serve(async (req: Request) => {
 
     // 5. Criar o item no Mercado Livre
     // Título com prefixo de teste aplicado somente para role 'admin' —
-    // clientes reais do FORNEXA publicam com o título normal, sem prefixo.
+    // clientes reais do FullEstoque publicam com o título normal, sem prefixo.
     const tituloFinal = isTestAdmin
       ? `${TEST_TITLE_PREFIX}${body.announcement_title}`.slice(0, 60)
       : body.announcement_title.slice(0, 60); // ML limita título a 60 caracteres
@@ -1519,7 +1519,7 @@ Deno.serve(async (req: Request) => {
     // Em anúncio pago o limite não existe, e aí vale usar mais de uma unidade:
     // com 1, o anúncio pausa por falta de estoque na primeira venda e some da
     // busca até alguém repor na mão. Nada disso tem a ver com o estoque do
-    // fornecedor, que o FORNEXA não conhece — é só por quantas vendas o
+    // fornecedor, que o FullEstoque não conhece — é só por quantas vendas o
     // anúncio se sustenta.
     const ehAnuncioGratis = listingTypeId === "free";
 
@@ -1622,7 +1622,7 @@ Deno.serve(async (req: Request) => {
        *
        * Aqui ele passa a receber a saída junto com o problema: os tipos pagos
        * que a conta dele tem nesta categoria. Quem escolhe é ele, porque
-       * anúncio pago cobra comissão por venda — o FORNEXA não troca sozinho.
+       * anúncio pago cobra comissão por venda — o FullEstoque não troca sozinho.
        */
       const erroDoTipo = String(itemData?.error ?? "");
       const gratisIndisponivel =
@@ -1745,7 +1745,7 @@ Deno.serve(async (req: Request) => {
       // O anúncio JÁ FOI criado no Mercado Livre nesse ponto — não dá mais
       // pra "cancelar" silenciosamente. Registramos bem o erro pra permitir
       // reconciliar manualmente depois, mas avisamos o vendedor do estado
-      // real (anúncio no ar, mas não sincronizado no FORNEXA ainda).
+      // real (anúncio no ar, mas não sincronizado no FullEstoque ainda).
       await supabase.from("log_integracao_ml").insert({
         contexto: "ml-publish-product",
         mensagem: `Anúncio ${mlItemId} criado no ML, mas falhou ao salvar em user_products`,
@@ -1753,7 +1753,7 @@ Deno.serve(async (req: Request) => {
       });
       return new Response(
         JSON.stringify({
-          error: "O anúncio foi publicado no Mercado Livre, mas houve uma falha ao salvar no FORNEXA. Contate o suporte informando o item " + mlItemId,
+          error: "O anúncio foi publicado no Mercado Livre, mas houve uma falha ao salvar no FullEstoque. Contate o suporte informando o item " + mlItemId,
           ml_item_id: mlItemId,
           permalink: itemData.permalink,
         }),

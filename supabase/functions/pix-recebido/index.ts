@@ -3,7 +3,7 @@
 //
 // A porta por onde o banco do fornecedor avisa que um PIX caiu.
 //
-// Recebendo o aviso, o FORNEXA quita os pedidos daquele repasse e libera a
+// Recebendo o aviso, o FullEstoque quita os pedidos daquele repasse e libera a
 // etiqueta na hora. O fornecedor não confere extrato e não clica em nada.
 //
 // POR QUE ELA NÃO FALA COM NENHUM BANCO ESPECÍFICO
@@ -94,7 +94,7 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
 
   if (!repasse) {
-    // Não é erro do banco: pode ser um PIX que nada tem a ver com o FORNEXA.
+    // Não é erro do banco: pode ser um PIX que nada tem a ver com o FullEstoque.
     // Responder 200 evita que ele fique reenviando para sempre.
     await supabase.from('log_integracao_ml').insert({
       contexto: 'pix-recebido',

@@ -53,7 +53,7 @@ function linkDoContato(contato: string, mensagem: string): string | null {
  * POR QUE O BOTÃO NÃO LIBERA SOZINHO
  *
  * Marcar "estou cadastrado" sem estar é fácil, e quem paga é o fornecedor: o
- * pacote sai da bancada e volta recusado. O FORNEXA não tem como conferir —
+ * pacote sai da bancada e volta recusado. O FullEstoque não tem como conferir —
  * a transportadora não abre consulta de cadastro para terceiros.
  *
  * Quem consegue conferir é o fornecedor, dono da relação com ela. Então a

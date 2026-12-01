@@ -17,7 +17,7 @@ import { useToast } from '../../lib/toast';
  * O ERRO FICA MAIS TEMPO
  *
  * Sucesso é confirmação: lida em um instante. Erro às vezes pede uma decisão
- * — "esta conta já está ligada a outro FORNEXA" manda desconectar lá antes —
+ * — "esta conta já está ligada a outro FullEstoque" manda desconectar lá antes —
  * e seis segundos não bastam para ler e entender. Ele fica meio minuto, e tem
  * X para quem já leu.
  */
@@ -40,7 +40,7 @@ export default function AvisoDeConexaoMl() {
       // a achar a causa.
       const explicacao =
         motivo === 'conta_ja_ligada'
-          ? 'Esta conta do Mercado Livre já está conectada a outra conta do FORNEXA. Cada conta do Mercado Livre só pode estar ligada a uma. Desconecte-a lá antes, ou fale com o suporte.'
+          ? 'Esta conta do Mercado Livre já está conectada a outra conta do FullEstoque. Cada conta do Mercado Livre só pode estar ligada a uma. Desconecte-a lá antes, ou fale com o suporte.'
           : motivo
             ? `Não foi possível conectar ao Mercado Livre (motivo: ${motivo}).`
             : 'Não foi possível conectar ao Mercado Livre.';

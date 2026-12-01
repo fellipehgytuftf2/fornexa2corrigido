@@ -55,7 +55,7 @@ export default function Suporte() {
       </h1>
 
       <p className="text-sm text-gray-500 dark:text-slate-400 mt-1 leading-relaxed">
-        Fale direto com a equipe do FORNEXA. Dúvida sobre o sistema, problema
+        Fale direto com a equipe do FullEstoque. Dúvida sobre o sistema, problema
         numa conta, cobrança — aqui. Para problema com um pedido específico, use
         Chamados: ele avisa o fornecedor junto.
       </p>

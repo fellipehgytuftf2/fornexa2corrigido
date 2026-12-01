@@ -267,7 +267,7 @@ export default function Suppliers() {
           </h1>
 
           <p className="text-gray-500 dark:text-slate-400 text-sm mt-1">
-            Cadastre parceiros, organize contatos e prepare a base de produtos do FORNEXA.
+            Cadastre parceiros, organize contatos e prepare a base de produtos do FullEstoque.
           </p>
         </div>
 
@@ -313,7 +313,7 @@ export default function Suppliers() {
           </p>
 
           <p className="text-blue-700 dark:text-blue-400 text-sm mt-1">
-            A partir de agora, os fornecedores ficam salvos no banco de dados real do FORNEXA.
+            A partir de agora, os fornecedores ficam salvos no banco de dados real do FullEstoque.
           </p>
         </div>
       </div>
@@ -720,7 +720,7 @@ export default function Suppliers() {
             </p>
 
             <p className="text-gray-500 dark:text-slate-400 text-sm mt-1 max-w-md">
-              Cadastre seus primeiros fornecedores para começar a organizar a origem dos produtos do FORNEXA.
+              Cadastre seus primeiros fornecedores para começar a organizar a origem dos produtos do FullEstoque.
             </p>
 
             <button

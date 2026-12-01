@@ -302,7 +302,7 @@ export default function AdminKanban() {
   /**
    * Imagens.
    *
-   * O balde é privado — print do FORNEXA carrega endereço de cliente e valor
+   * O balde é privado — print do FullEstoque carrega endereço de cliente e valor
    * de pedido —, então nada aqui é URL direta: cada caminho vira uma URL
    * assinada de uma hora, guardada enquanto a tela está aberta.
    */

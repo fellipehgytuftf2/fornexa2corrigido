@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fornexa – Animação (celular)</title>
+<title>FullEstoque – Animação (celular)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
@@ -110,13 +110,13 @@ html,body{margin:0;padding:0!important;width:100%;height:100%;overflow:hidden;ba
 </svg>
 
 <div class="wrap">
-  <div class="stage" id="stage" role="img" aria-label="Animação em três cenas no celular: escolha do produto no catálogo Fornexa, pedido enviado ao fornecedor e entrega ao cliente.">
+  <div class="stage" id="stage" role="img" aria-label="Animação em três cenas no celular: escolha do produto no catálogo FullEstoque, pedido enviado ao fornecedor e entrega ao cliente.">
     <div class="canvas" id="canvas">
 
       <!-- CENA 1 -->
       <div class="layer" id="s1">
         <div class="appbar">
-          <div class="brandrow"><svg width="26" height="26"><use href="#cube"/></svg>FORNEXA</div>
+          <div class="brandrow"><svg width="26" height="26"><use href="#cube"/></svg>FullEstoque</div>
           <span class="chip">Catálogo atualizado</span>
         </div>
         <div class="head"><h2>Oportunidades para sua loja</h2><p>Produtos selecionados e fornecedores verificados</p></div>
@@ -164,7 +164,7 @@ html,body{margin:0;padding:0!important;width:100%;height:100%;overflow:hidden;ba
         </div>
         <div id="pdot"></div>
         <svg id="pkg2" viewBox="0 0 40 40"><path d="M20 3 L36 11 L20 19 L4 11 Z" fill="#ffe14d"/><path d="M4 11 L20 19 V37 L4 29 Z" fill="#ffd300"/><path d="M20 19 L36 11 V29 L20 37 Z" fill="#c9a500"/><path d="M12 7 L28 15 V20" fill="none" stroke="#06151e" stroke-opacity=".35" stroke-width="2"/></svg>
-        <div class="sub2" id="sub2">A Fornexa conecta sua loja ao fornecedor certo</div>
+        <div class="sub2" id="sub2">A FullEstoque conecta sua loja ao fornecedor certo</div>
       </div>
 
       <!-- CENA 3 -->
@@ -209,7 +209,7 @@ html,body{margin:0;padding:0!important;width:100%;height:100%;overflow:hidden;ba
               <rect x="16" y="30" width="40" height="40" rx="10" fill="#06151e"/>
               <use href="#cube" x="18" y="32" width="36" height="36"/>
               <text x="68" y="42" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="9" letter-spacing="1.4" fill="#0b3243">ENTREGA EXPRESSA</text>
-              <text x="68" y="70" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="24" letter-spacing="-.3" fill="#06151e">FORNEXA</text>
+              <text x="68" y="70" font-family="Inter, system-ui, sans-serif" font-weight="900" font-size="24" letter-spacing="-.3" fill="#06151e">FullEstoque</text>
               <path d="M206 30 H262 C284 30 300 50 304 72 L306 94 Q306 102 298 102 H206 Z" fill="url(#goldL)"/>
               <path d="M238 40 H262 C276 40 286 52 289 66 H238 Q234 66 234 62 V44 Q234 40 238 40 Z" fill="#06151e"/>
               <rect x="299" y="86" width="10" height="8" rx="3" fill="#fffbe6"/>
@@ -302,7 +302,7 @@ html,body{margin:0;padding:0!important;width:100%;height:100%;overflow:hidden;ba
 
   /* ---------- CENA 2 ---------- */
   const s2=$("s2"), t2=$("title2"), t2text=$("t2text"), nStore=$("nStore"), nSup=$("nSup"), pdot=$("pdot"), pkg2=$("pkg2"), sub2=$("sub2");
-  const T2=[["Fornecedor ","verificado","A Fornexa conecta sua loja ao fornecedor certo"],["Pedido ","recebido","O fornecedor recebe o pedido na hora"],["Embalando e ","despachando","Seu cliente recebe sem você tocar no estoque"]];
+  const T2=[["Fornecedor ","verificado","A FullEstoque conecta sua loja ao fornecedor certo"],["Pedido ","recebido","O fornecedor recebe o pedido na hora"],["Embalando e ","despachando","Seu cliente recebe sem você tocar no estoque"]];
   let t2State=-1;
   function scene2(t){
     s2.style.opacity=fade(t,S2[0],S2[1],.5,.6);

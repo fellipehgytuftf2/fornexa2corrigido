@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — ml-sync-orders
+// FullEstoque — ml-sync-orders
 // ============================================================================
 // Objetivo: buscar pedidos REAIS do Mercado Livre (GET /orders/search) e
 // criar/atualizar registros na tabela `orders`, substituindo o fluxo manual
@@ -11,7 +11,7 @@
 //     PULADO (não criado) — não dá pra preencher as colunas obrigatórias de
 //     fornecedor sem isso.
 //   - NUNCA sobrescreve o `status` de um pedido já existente — o vendedor
-//     controla o avanço do status manualmente dentro do FORNEXA (pendente →
+//     controla o avanço do status manualmente dentro do FullEstoque (pendente →
 //     enviado ao fornecedor → a caminho → entregue). A sincronização só
 //     atualiza campos que vêm de fato do Mercado Livre (ml_shipment_id,
 //     tracking_code, endereço/telefone do comprador quando disponíveis).
@@ -257,7 +257,7 @@ Deno.serve(async (req: Request) => {
             trackingCode = shipmentData?.tracking_number ?? "";
 
             // O que falta do lado do Mercado Livre. Sem guardar, o cartao do
-            // fornecedor so sabia dizer se o FORNEXA liberou — e mostrava
+            // fornecedor so sabia dizer se o FullEstoque liberou — e mostrava
             // "pronto" em pedido que o ML estava segurando.
             mlShipmentSubstatus = shipmentData?.substatus ?? null;
 
@@ -364,7 +364,7 @@ Deno.serve(async (req: Request) => {
         if (existingOrder) {
           // Pedido já existe: atualiza SOMENTE campos que vêm do Mercado
           // Livre (rastreio/shipment/contato) — nunca o status, que é
-          // controlado manualmente pelo vendedor no FORNEXA.
+          // controlado manualmente pelo vendedor no FullEstoque.
           const { error: updateError } = await supabase
             .from("orders")
             .update({

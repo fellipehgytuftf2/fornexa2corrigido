@@ -28,7 +28,7 @@ const ACABANDO = 5;
 /**
  * O fornecedor conta o próprio estoque.
  *
- * O FORNEXA nunca soube quanto o fornecedor tem, e o vendedor só descobria que
+ * O FullEstoque nunca soube quanto o fornecedor tem, e o vendedor só descobria que
  * um produto acabou quando o pedido já estava pago no Mercado Livre — com a
  * punição do marketplace caindo sobre ele. Quem sabe é o fornecedor, então é
  * ele quem conta.
@@ -537,7 +537,7 @@ export default function EstoqueFornecedor() {
 
           <p className="text-slate-400 mt-4 max-w-md mx-auto leading-relaxed">
             {produtos.length === 0
-              ? 'Nenhum produto seu está no catálogo do FORNEXA ainda. Cadastre pelo botão acima e ele aparece para os vendedores.'
+              ? 'Nenhum produto seu está no catálogo do FullEstoque ainda. Cadastre pelo botão acima e ele aparece para os vendedores.'
               : `Nenhum produto com "${busca}". Confira o nome, ou cadastre como novo.`}
           </p>
         </div>

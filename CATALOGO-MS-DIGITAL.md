@@ -10,7 +10,7 @@ Portado do projeto separado `msdigital-scraper`
 (github.com/Akira-Ishigami/msdigital-scraper), que já rodava sozinho, uma vez
 por dia, escrevendo direto nesta mesma tabela `catalog_products` de produção.
 A lógica de extração e gravação é a mesma, só passou a morar dentro do
-FORNEXA em vez de um projeto Vercel à parte — mais fácil de manter em um
+FullEstoque em vez de um projeto Vercel à parte — mais fácil de manter em um
 lugar só.
 
 **Ação necessária:** depois de confirmar que a sincronização daqui está
@@ -48,7 +48,7 @@ feito em produção — só confira.
 
 ## 2. Variáveis de ambiente no Vercel
 
-No projeto do FORNEXA na Vercel (o mesmo que já hospeda o front-end),
+No projeto do FullEstoque na Vercel (o mesmo que já hospeda o front-end),
 Settings → Environment Variables:
 
 | Variável | Obrigatória? | Descrição |

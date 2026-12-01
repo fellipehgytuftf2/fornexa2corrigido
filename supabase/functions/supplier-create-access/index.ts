@@ -3,7 +3,7 @@
 //
 // Cria a conta de login de um fornecedor no Portal do Fornecedor.
 //
-// Só um admin do FORNEXA pode chamar. A função:
+// Só um admin do FullEstoque pode chamar. A função:
 //   1. confirma que quem chamou está logado e tem profiles.role = 'admin'
 //   2. confirma que o fornecedor existe e ainda não tem acesso
 //   3. cria o usuário no Supabase Auth já confirmado, com senha forte

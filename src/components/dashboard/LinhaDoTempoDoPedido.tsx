@@ -13,7 +13,7 @@ import { useState, type ComponentType } from 'react';
  * acontecendo nada com o pedido dele [...] e mostrar o dia que vai liberar a
  * etiqueta, como o próprio Mercado Livre mostra."
  *
- * Os vendedores olham o painel da FORNEXA, não a conta do Mercado Livre. Um
+ * Os vendedores olham o painel da FullEstoque, não a conta do Mercado Livre. Um
  * selo "Pendente" parado por três dias parece abandono, mesmo quando o
  * produto já está separado esperando a etiqueta sair.
  *

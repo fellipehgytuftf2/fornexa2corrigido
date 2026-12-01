@@ -21,7 +21,7 @@ export interface Tutorial {
 export const tutorials: Tutorial[] = [
   {
     id: '1',
-    title: 'Primeiros passos no Fornexa',
+    title: 'Primeiros passos no FullEstoque',
     type: 'video',
     duration: '5:30',
   },

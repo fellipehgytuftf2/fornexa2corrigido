@@ -17,7 +17,7 @@ export default function LandingPage({
 }: {
   codigoDaRota?: string;
   /**
-   * Landing de oferta (fornexa.site/oferta): a mesma página, mas os planos
+   * Landing de oferta (fullestoque.com.br/oferta): a mesma página, mas os planos
    * dão lugar ao Premium de R$ 594 com a caixa de cupom já aberta.
    */
   oferta?: boolean;
@@ -26,7 +26,7 @@ export default function LandingPage({
    * De quem é esta visita.
    *
    * `codigoDaRota` é o caminho normal hoje: a página mora no endereço do
-   * afiliado, fornexa.site/paulo, e o código está à vista na barra. O
+   * afiliado, fullestoque.com.br/paulo, e o código está à vista na barra. O
    * histórico da aba continua valendo para quem chegou antes desta mudança,
    * quando o endereço era limpo e a indicação viajava só ali.
    */
@@ -35,7 +35,7 @@ export default function LandingPage({
   const doRef = new URLSearchParams(local.search).get('ref')?.trim() || undefined;
   const codigoAfiliado = codigoDaRota || doHistorico || doRef;
 
-  // O endereço principal (fornexa.site, sem afiliado) vende sempre pelo
+  // O endereço principal (fullestoque.com.br, sem afiliado) vende sempre pelo
   // checkout da casa — mesmo que antes, nesta aba, a pessoa tenha passado
   // pela página de algum afiliado.
   useEffect(() => {
@@ -62,9 +62,9 @@ export default function LandingPage({
             <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
               <span className="text-black font-bold text-sm">F</span>
             </div>
-            <span className="text-white font-semibold">FORNEXA</span>
+            <span className="text-white font-semibold">FullEstoque</span>
           </div>
-          <p className="text-slate-500 text-sm">2026 FORNEXA. Todos os direitos reservados.</p>
+          <p className="text-slate-500 text-sm">2026 FullEstoque. Todos os direitos reservados.</p>
           <Link to="/dashboard" className="text-slate-400 text-sm hover:text-white transition-colors">
             Acessar Dashboard
           </Link>

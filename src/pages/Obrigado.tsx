@@ -11,7 +11,7 @@ const PASSOS = [
  * A página que o Applyfy mostra depois do pagamento.
  *
  * O pagamento acontece fora daqui, e quem acabou de pagar não tem conta
- * nenhuma na FORNEXA ainda — por isso a página é pública e a única coisa que
+ * nenhuma na FullEstoque ainda — por isso a página é pública e a única coisa que
  * ela faz é empurrar a pessoa para o cadastro, com o aviso que importa: tem
  * que ser o mesmo e-mail, senão o sistema não reconhece a compra.
  *
@@ -38,12 +38,12 @@ export default function Obrigado() {
           <div className="w-8 h-8 rounded-[10px] overflow-hidden bg-navy-900 flex items-center justify-center">
             <img
               src="/fornexa-logo.jpeg"
-              alt="FORNEXA"
+              alt="FullEstoque"
               className="w-full h-full object-cover scale-[2.8]"
             />
           </div>
 
-          <span className="text-white font-semibold text-lg tracking-tight">FORNEXA</span>
+          <span className="text-white font-semibold text-lg tracking-tight">FullEstoque</span>
         </Link>
       </header>
 
@@ -54,7 +54,7 @@ export default function Obrigado() {
           </h1>
 
           <p className="text-slate-400 text-base md:text-lg leading-relaxed mb-10">
-            O pagamento foi feito pelo Applyfy. A plataforma fica aqui, na FORNEXA.
+            O pagamento foi feito pelo Applyfy. A plataforma fica aqui, na FullEstoque.
           </p>
 
           <ol className="text-left space-y-4 mb-10">

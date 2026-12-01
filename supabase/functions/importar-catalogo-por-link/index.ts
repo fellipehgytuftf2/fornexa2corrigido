@@ -74,7 +74,7 @@ async function buscar(url: string): Promise<string | null> {
       signal: AbortSignal.timeout(TIMEOUT_POR_PAGINA),
       headers: {
         // Alguns sites devolvem página diferente para cliente sem navegador.
-        'User-Agent': 'Mozilla/5.0 (compatible; FornexaBot/1.0)',
+        'User-Agent': 'Mozilla/5.0 (compatible; FullEstoqueBot/1.0)',
         Accept: 'text/html',
       },
     });
@@ -140,7 +140,7 @@ async function urlsPeloSitemap(base: string): Promise<string[]> {
     try {
       const resposta = await fetch(endereco, {
         signal: AbortSignal.timeout(TIMEOUT_POR_PAGINA),
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; FornexaBot/1.0)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; FullEstoqueBot/1.0)' },
       });
 
       return resposta.ok ? await resposta.text() : null;

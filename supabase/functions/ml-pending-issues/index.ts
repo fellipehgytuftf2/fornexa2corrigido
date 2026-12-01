@@ -1,14 +1,14 @@
 // ============================================================================
-// FORNEXA — ml-pending-issues
+// FullEstoque — ml-pending-issues
 // ============================================================================
 // Objetivo: expor, de forma segura e já traduzida para o vendedor, os
-// pedidos do Mercado Livre que o FORNEXA RECEBEU mas não conseguiu
+// pedidos do Mercado Livre que o FullEstoque RECEBEU mas não conseguiu
 // processar (webhook_events com status 'erro' + falhas registradas em
 // log_integracao_ml pelo ml-sync-orders).
 //
 // Por que uma Edge Function e não uma consulta direta do front-end:
 //   - webhook_events guarda ml_user_id (o ID numérico do Mercado Livre), não
-//     o user_id do FORNEXA — não dá pra filtrar "só os meus" com uma RLS
+//     o user_id do FullEstoque — não dá pra filtrar "só os meus" com uma RLS
 //     simples baseada em auth.uid() diretamente nessa tabela.
 //   - log_integracao_ml nem sequer tem coluna de usuário; o vendedorId fica
 //     dentro do jsonb `detalhes`.
@@ -40,11 +40,12 @@ function traduzirMotivo(motivoBruto: string): string {
     const anuncio = motivoBruto.match(/MLB\d+/)?.[0];
 
     return anuncio
-      ? `A venda foi do anúncio ${anuncio}, que não está em Meus Produtos. Costuma ser anúncio criado direto no Mercado Livre, ou de antes do FORNEXA — abra mercadolivre.com.br/p/${anuncio} para ver qual é.`
+      ? `A venda foi do anúncio ${anuncio}, que não está em Meus Produtos. Costuma ser anúncio criado direto no Mercado Livre, ou de antes do FullEstoque — abra mercadolivre.com.br/p/${anuncio} para ver qual é.`
       : "Não encontramos, no seu catálogo, qual produto corresponde a este pedido.";
   }
-  if (motivoBruto.includes("Nenhuma conexão FORNEXA encontrada")) {
-    return "Não foi possível identificar a qual conta do FORNEXA este pedido pertence.";
+  // As vendas antigas foram gravadas com o nome antigo (FORNEXA).
+  if (motivoBruto.includes("Nenhuma conexão FullEstoque encontrada") || motivoBruto.includes("Nenhuma conexão FORNEXA encontrada")) {
+    return "Não foi possível identificar a qual conta do FullEstoque este pedido pertence.";
   }
   if (motivoBruto.includes("Falha ao renovar token")) {
     return "Sua conexão com o Mercado Livre expirou. Reconecte em Integrações e sincronize novamente.";

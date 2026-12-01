@@ -11,7 +11,7 @@ export function IconeDoCanal({ canal, className }: { canal: Canal; className?: s
 export function AvisoDeQuemPublica({ className = '' }: { className?: string }) {
   return (
     <p className={`text-xs leading-relaxed text-gray-500 dark:text-slate-400 ${className}`}>
-      Você publica em cada lugar. A FORNEXA deixa o texto pronto e abre o caminho — o
+      Você publica em cada lugar. A FullEstoque deixa o texto pronto e abre o caminho — o
       Facebook não aceita publicação automática.
     </p>
   );

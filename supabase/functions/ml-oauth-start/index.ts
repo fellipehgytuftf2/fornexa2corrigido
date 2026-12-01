@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — ml-oauth-start
+// FullEstoque — ml-oauth-start
 // ============================================================================
 // Objetivo: gerar a URL de autorização do Mercado Livre para o vendedor
 // logado, incluindo o ID dele no parâmetro "state" — é assim que o

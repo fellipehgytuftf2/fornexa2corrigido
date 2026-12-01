@@ -76,7 +76,7 @@ const AGENTE = "Mozilla/5.0";
  * Subir o Chromium, abrir a página, digitar e esperar a navegação custava
  * mais do que os 40s de orçamento do login. O resultado é que o caminho com
  * login falhava SEMPRE, há 45 dias, e a sincronização caía no feed público --
- * que não tem preço de custo. Os preços da FORNEXA congelaram aí.
+ * que não tem preço de custo. Os preços da FullEstoque congelaram aí.
  *
  * O endereço de ação é lido da página a cada rodada, e não fixado aqui: ele
  * tem cara de coisa que muda (hoje é um número de telefone no caminho), e

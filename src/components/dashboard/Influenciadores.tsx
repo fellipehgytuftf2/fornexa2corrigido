@@ -154,7 +154,7 @@ export default function Influenciadores() {
           {comNumeros.map((item, posicao) => {
             const estaAberto = aberto === item.cupom;
             const conversao = item.cadastros ? Math.round((item.vendas / item.cadastros) * 100) : 0;
-            const link = `fornexa.site/oferta?cupom=${item.cupom}`;
+            const link = `fullestoque.com.br/oferta?cupom=${item.cupom}`;
 
             return (
               <li key={item.cupom} className={`border-b last:border-b-0 border-gray-100 dark:border-white/10 ${item.ativo ? '' : 'opacity-60'}`}>
@@ -350,7 +350,7 @@ function NovoInfluenciador({
               <p className="text-xs uppercase tracking-wider text-slate-400">Cupom</p>
               <p className="font-mono text-2xl font-bold text-gold tracking-wider">{pronto.cupom}</p>
               <p className="text-xs uppercase tracking-wider text-slate-400 mt-3">Link com o cupom</p>
-              <p className="font-mono text-gold break-all">fornexa.site/oferta?cupom={pronto.cupom}</p>
+              <p className="font-mono text-gold break-all">fullestoque.com.br/oferta?cupom={pronto.cupom}</p>
             </div>
             <button type="button" onClick={aoFechar} className="h-12 rounded-full bg-navy-900 text-white dark:bg-white dark:text-navy-900 font-semibold">
               Pronto

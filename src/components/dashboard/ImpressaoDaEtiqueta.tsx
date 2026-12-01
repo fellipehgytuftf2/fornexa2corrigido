@@ -22,7 +22,7 @@ import { supabase } from '../../lib/supabase';
  * preenchido em vez de comparar com `true`.
  *
  * GRAVAR NÃO DÁ: PUT e POST no mesmo caminho respondem 404 de rota
- * inexistente, com dois formatos de corpo diferentes. Não há como o FORNEXA
+ * inexistente, com dois formatos de corpo diferentes. Não há como o FullEstoque
  * trocar isso pelo vendedor — é o mesmo muro do endereço de remetente, e por
  * isso este card pede em vez de resolver.
  */

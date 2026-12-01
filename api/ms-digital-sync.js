@@ -1,9 +1,9 @@
 // Endpoint chamado pelo Cron Job diario da Vercel (ver vercel.json) para
-// manter o catálogo da MS Digital em dia dentro do FORNEXA — preço de
+// manter o catálogo da MS Digital em dia dentro do FullEstoque — preço de
 // dropship, estoque, categoria, imagens etc. Portado do projeto separado
 // msdigital-scraper (github.com/Akira-Ishigami/msdigital-scraper), que já
 // rodava isso sozinho contra este mesmo banco; a diferença aqui é que passa
-// a viver dentro do próprio FORNEXA, em vez de um projeto Vercel à parte.
+// a viver dentro do próprio FullEstoque, em vez de um projeto Vercel à parte.
 //
 // ORDEM DAS FONTES:
 //

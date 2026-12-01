@@ -121,7 +121,7 @@ export default function RedefinirSenha() {
           </div>
 
           <span className="text-white font-display font-semibold text-lg tracking-tight">
-            FORNEXA
+            FullEstoque
           </span>
         </div>
 

@@ -8,7 +8,7 @@
 // conexão. Mas nada impedia alguém de montar a URL de autorização na mão,
 // pulando ml-oauth-start, com state=<uuid de outra pessoa>: o Mercado Livre
 // devolve esse state sem verificar quem é o dono, e o callback vinculava a
-// conta ML do atacante à conta FORNEXA da vítima.
+// conta ML do atacante à conta FullEstoque da vítima.
 //
 // SOLUÇÃO
 //

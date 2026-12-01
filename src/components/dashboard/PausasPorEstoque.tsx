@@ -35,7 +35,7 @@ function quandoFoi(rodada: Record<string, unknown> | null): string | null {
 }
 
 /**
- * Anúncios que o FORNEXA pausou por falta de estoque, e os que não conseguiu.
+ * Anúncios que o FullEstoque pausou por falta de estoque, e os que não conseguiu.
  *
  * POR QUE EXISTE
  *
@@ -165,7 +165,7 @@ export default function PausasPorEstoque() {
               </p>
 
               <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5">
-                Sem a conexão, o FORNEXA não consegue pausar. Estes anúncios
+                Sem a conexão, o FullEstoque não consegue pausar. Estes anúncios
                 continuam vendendo o que o fornecedor não tem.
               </p>
 

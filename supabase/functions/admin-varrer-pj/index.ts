@@ -10,7 +10,7 @@
 // a pergunta é quantas seriam atendidas — e isso ninguém sabe de cabeça: o
 // nome da loja ("KNSTORE", "AK STORE") não diz nada sobre CNPJ.
 //
-// O FORNEXA já sabe ler isso de uma conta, em `ml-status-conta`:
+// O FullEstoque já sabe ler isso de uma conta, em `ml-status-conta`:
 // `GET /users/{id}` traz `identification.type` (CPF ou CNPJ) e `company`, que
 // só existe em conta empresarial. Esta função faz a mesma pergunta para todas
 // as conexões, e conta.

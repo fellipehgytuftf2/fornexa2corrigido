@@ -43,7 +43,7 @@ function Marca({ brilhando }: { brilhando: boolean }) {
           />
         </div>
         <span className="font-display font-semibold text-white text-[28px] min-[900px]:text-[34px] tracking-[0.08em]">
-          FORNEXA
+          FullEstoque
         </span>
       </div>
       <p className="mt-3.5 max-w-[320px] text-[15px] min-[900px]:text-base leading-relaxed text-[#9AA8B2]">
@@ -141,7 +141,7 @@ export default function TelaDeAcesso({ children, tremer = 0, sucesso = false }: 
         <Link
           to="/"
           className="inline-block rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-4 focus-visible:ring-offset-navy-950"
-          aria-label="FORNEXA — página inicial"
+          aria-label="FullEstoque — página inicial"
         >
           <Marca brilhando={sucesso} />
         </Link>

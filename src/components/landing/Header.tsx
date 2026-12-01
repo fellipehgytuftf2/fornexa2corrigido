@@ -160,7 +160,7 @@ export default function Header() {
             >
               <img
                 src="/fornexa-logo.jpeg"
-                alt="FORNEXA"
+                alt="FullEstoque"
                 className="w-full h-full object-cover scale-[2.8]"
               />
             </div>
@@ -169,7 +169,7 @@ export default function Header() {
                 identidade, não de navegação — por isso nunca se confunde com o
                 traço amarelo da seção. */}
             <span className="text-white font-semibold text-lg tracking-tight border-b border-white/15 pb-0.5">
-              FORNEXA
+              FullEstoque
             </span>
           </Link>
 

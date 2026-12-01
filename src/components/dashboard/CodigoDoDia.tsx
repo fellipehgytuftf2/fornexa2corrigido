@@ -6,7 +6,7 @@ import { supabase } from '../../lib/supabase';
  * O código de autorização do dia, informado uma vez.
  *
  * O Mercado Livre gera um código por dia, e ele libera TODAS as devoluções
- * daquele vendedor naquele dia — uma ou dez. Antes o FORNEXA pedia um código
+ * daquele vendedor naquele dia — uma ou dez. Antes o FullEstoque pedia um código
  * por devolução: o vendedor colava numa, a outra do mesmo dia continuava
  * "esperando código", e o fornecedor via pendência onde não havia.
  *

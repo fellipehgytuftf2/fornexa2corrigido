@@ -210,7 +210,7 @@ const foiCancelado = (order: SupplierOrder) =>
 /**
  * O que o Mercado Livre ainda não liberou, e o nome disso em português.
  *
- * A liberação tem dois donos. O FORNEXA responde pelo pagamento; o Mercado
+ * A liberação tem dois donos. O FullEstoque responde pelo pagamento; o Mercado
  * Livre, por documento fiscal e janela de coleta.
  */
 const TRAVADO_NO_ML: Record<string, string> = {
@@ -686,7 +686,7 @@ export default function SupplierPortal() {
   );
 
   useEffect(() => {
-    const base = 'Portal do Fornecedor — FORNEXA';
+    const base = 'Portal do Fornecedor — FullEstoque';
     const pendencias = pedidosNovos + respostasNaoLidas;
 
     document.title = pendencias > 0 ? `(${pendencias}) ${base}` : base;
@@ -1034,7 +1034,7 @@ export default function SupplierPortal() {
    * Os pedidos que dividem o mesmo envio no Mercado Livre.
    *
    * É o carrinho: o comprador leva três produtos, o Mercado Livre gera um
-   * envio e uma etiqueta, e o FORNEXA cria três pedidos — um por produto,
+   * envio e uma etiqueta, e o FullEstoque cria três pedidos — um por produto,
    * porque cada um tem preço e repasse próprios. Na bancada, porém, é uma
    * caixa só.
    */
@@ -1402,7 +1402,7 @@ export default function SupplierPortal() {
    * Os cartões: um por envio.
    *
    * Carrinho é o comprador levando três produtos na mesma compra. O Mercado
-   * Livre gera UM envio com UMA etiqueta, e o FORNEXA cria três pedidos —
+   * Livre gera UM envio com UMA etiqueta, e o FullEstoque cria três pedidos —
    * certo, porque cada produto tem preço e repasse próprios. Na bancada, é uma
    * caixa só: três cartões faziam o fornecedor separar, embalar e imprimir três
    * vezes a mesma encomenda.
@@ -1475,7 +1475,7 @@ export default function SupplierPortal() {
 
             <div className="min-w-0">
               <p className="font-display font-semibold leading-none tracking-tight truncate">
-                {supplier?.company_name || supplier?.name || 'FORNEXA'}
+                {supplier?.company_name || supplier?.name || 'FullEstoque'}
               </p>
 
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold mt-1.5">
@@ -1852,7 +1852,7 @@ export default function SupplierPortal() {
                  * Este pedido pode ser despachado agora?
                  *
                  * Pronto quer dizer: pagamento resolvido e etiqueta liberada
-                 * pelo FORNEXA. Numa lista de vinte pedidos iguais, o
+                 * pelo FullEstoque. Numa lista de vinte pedidos iguais, o
                  * fornecedor clicava em cada um para descobrir quais dependiam
                  * dele — e é justamente por isso que os pendentes ficavam
                  * parados: davam o mesmo trabalho de conferir que os prontos.
@@ -1864,7 +1864,7 @@ export default function SupplierPortal() {
                 /**
                  * O que o Mercado Livre ainda não liberou.
                  *
-                 * A liberação tem dois donos. O FORNEXA responde pelo
+                 * A liberação tem dois donos. O FullEstoque responde pelo
                  * pagamento; o Mercado Livre, por documento fiscal e janela de
                  * coleta. Enquanto o cartão olhava só o primeiro, dizia
                  * "pronto" em pedido que o ML estava segurando — e um selo que

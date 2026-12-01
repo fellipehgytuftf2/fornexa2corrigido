@@ -67,7 +67,7 @@ export default function Settings({ darkMode, setDarkMode }: SettingsProps) {
   const [whatsapp, setWhatsapp] = useState('');
   const [quemRecebe, setQuemRecebe] = useState('');
   /**
-   * Se o FORNEXA emite a Declaração de Conteúdo sozinho, quando a venda chega.
+   * Se o FullEstoque emite a Declaração de Conteúdo sozinho, quando a venda chega.
    *
    * Ligado por padrão, e é decisão, não descuido: sem a DC-e o envio fica
    * parado e o Mercado Livre cancela o pedido em 3 dias. Quem não sabe o que é
@@ -708,7 +708,7 @@ export default function Settings({ darkMode, setDarkMode }: SettingsProps) {
         <p className="text-sm text-gray-500 dark:text-slate-400 leading-relaxed">
           Toda venda precisa de uma, por lei, desde abril de 2026. Sem ela a
           etiqueta não é liberada e o Mercado Livre cancela o pedido em 3 dias.
-          O documento sai no seu nome, com os seus dados — o FORNEXA só aperta o
+          O documento sai no seu nome, com os seus dados — o FullEstoque só aperta o
           botão por você.
         </p>
 

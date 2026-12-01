@@ -141,7 +141,7 @@ body {
 }
 
 /* ============================================================
-   FORNEXA — AnimatedGradientBorder (borda com gradiente rotativo)
+   FullEstoque — AnimatedGradientBorder (borda com gradiente rotativo)
    ============================================================ */
 @keyframes gradient-rotate {
   from {
@@ -180,7 +180,7 @@ body {
 }
 
 /* ============================================================
-   FORNEXA — Login: sequência de entrada
+   FullEstoque — Login: sequência de entrada
    Um único movimento orquestrado: os blocos sobem em cascata.
    O atraso vem de --rise-delay, definido inline em cada item.
    ============================================================ */
@@ -268,7 +268,7 @@ body {
 }
 
 /* ============================================================
-   FORNEXA — botões em pílula, com preenchimento branco
+   FullEstoque — botões em pílula, com preenchimento branco
    ============================================================
 
    O branco entra pela esquerda num `::before` que só muda de `transform`:

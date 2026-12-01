@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 /**
- * O que aparece em fornexa.site/QUALQUER-COISA quando não é um afiliado ativo:
+ * O que aparece em fullestoque.com.br/QUALQUER-COISA quando não é um afiliado ativo:
  * endereço inventado, afiliado removido, ou aceito mas ainda sem checkout.
  *
  * Antes caía na landing como se o link valesse — e o código ficava guardado
@@ -24,7 +24,7 @@ export default function LinkDeAfiliadoInativo() {
             />
           </div>
 
-          <span className="font-display font-semibold text-lg tracking-tight">FORNEXA</span>
+          <span className="font-display font-semibold text-lg tracking-tight">FullEstoque</span>
         </div>
 
         <h1 className="font-display text-3xl font-semibold tracking-[-0.02em]">
@@ -33,14 +33,14 @@ export default function LinkDeAfiliadoInativo() {
 
         <p className="text-slate-400 mt-4 leading-relaxed">
           O link de indicação que você abriu não existe ou foi desativado. Você
-          ainda pode conhecer o FORNEXA e assinar pela página principal.
+          ainda pode conhecer o FullEstoque e assinar pela página principal.
         </p>
 
         <Link
           to="/"
           className="inline-block mt-8 px-6 py-3 rounded-lg bg-white text-black font-semibold hover:bg-slate-100 transition-colors"
         >
-          Ir para o FORNEXA
+          Ir para o FullEstoque
         </Link>
       </div>
     </div>

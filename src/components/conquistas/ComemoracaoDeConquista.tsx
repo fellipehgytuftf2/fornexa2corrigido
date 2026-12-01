@@ -102,7 +102,7 @@ export default function ComemoracaoDeConquista() {
             </p>
 
             <p className="text-sm font-semibold text-navy-900 dark:text-white mt-4">
-              Equipe FORNEXA
+              Equipe FullEstoque
             </p>
 
             <button

@@ -461,7 +461,7 @@ export default function Orders() {
     // O WhatsApp do fornecedor não é mais buscado — nem a cópia em
     // `orders.supplier_whatsapp`, nem o campo da tabela `suppliers`. Era por
     // aqui que ele chegava ao vendedor: bastava a tela de Pedidos carregar.
-    // Vendedor falando direto com a fonte é o FORNEXA saindo do meio, e tirar
+    // Vendedor falando direto com a fonte é o FullEstoque saindo do meio, e tirar
     // só o botão não adiantaria — o número seguia dentro do que o navegador
     // recebe, a um inspetor de distância. A devolução avisa o fornecedor pelo
     // Portal dele, que é onde ela sempre foi confirmada.
@@ -1347,7 +1347,7 @@ export default function Orders() {
                     <p className="mt-3 text-xs text-gray-500 dark:text-slate-400 leading-relaxed">
                       Declaração de Conteúdo (DC-e){' '}
                       {order.dce_emitida_pelo_sistema
-                        ? 'emitida automaticamente pelo FORNEXA'
+                        ? 'emitida automaticamente pelo FullEstoque'
                         : 'emitida'}{' '}
                       em{' '}
                       {new Date(order.dce_emitida_em).toLocaleString('pt-BR', {

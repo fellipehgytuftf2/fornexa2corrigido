@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — ml-status-conta
+// FullEstoque — ml-status-conta
 // ============================================================================
 // Responde se a conta do Mercado Livre do vendedor está apta a vender, e o que
 // falta quando não está.
@@ -21,7 +21,7 @@
 //   status.*.codes       o que impede, em código
 //   mercadoenvios        "not_accepted" quando não aceitou os termos
 //
-// Só lê. Nada aqui altera conta, nem no Mercado Livre nem no FORNEXA.
+// Só lê. Nada aqui altera conta, nem no Mercado Livre nem no FullEstoque.
 // ============================================================================
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";

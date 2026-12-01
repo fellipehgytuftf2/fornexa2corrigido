@@ -128,7 +128,7 @@ export default function ZoomMonitor() {
   }, []);
 
   return (
-    <section ref={ref} className="zm" id="zoom-monitor" aria-label="Galpão FORNEXA">
+    <section ref={ref} className="zm" id="zoom-monitor" aria-label="Galpão FullEstoque">
       <div className="zm-sticky">
         <div className="zm-scene">
           <div className="zm-zoom">
@@ -137,14 +137,14 @@ export default function ZoomMonitor() {
                 <source data-srcset="/galpao-fornexa.webp" type="image/webp" />
                 <img
                   data-src="/galpao-fornexa.jpg"
-                  alt="Galpão da FORNEXA com um monitor exibindo a logo"
+                  alt="Galpão da FullEstoque com um monitor exibindo a logo"
                   decoding="async"
                   width={1550}
                   height={1014}
                 />
               </picture>
               <noscript>
-                <img src="/galpao-fornexa.jpg" alt="Galpão da FORNEXA com um monitor exibindo a logo" width={1550} height={1014} />
+                <img src="/galpao-fornexa.jpg" alt="Galpão da FullEstoque com um monitor exibindo a logo" width={1550} height={1014} />
               </noscript>
             </div>
             <div className="zm-tint" />
