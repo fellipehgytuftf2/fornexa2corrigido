@@ -1,36 +1,36 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "fornexa.site"
         }
       ],
-      "destination": "https://fullestoque.com.br/:path*",
+      "destination": "https://fullestoque.com.br/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.fornexa.site"
         }
       ],
-      "destination": "https://fullestoque.com.br/:path*",
+      "destination": "https://fullestoque.com.br/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.fullestoque.com.br"
         }
       ],
-      "destination": "https://fullestoque.com.br/:path*",
+      "destination": "https://fullestoque.com.br/$1",
       "permanent": true
     }
   ],
