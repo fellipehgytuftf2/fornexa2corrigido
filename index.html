@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
+    <script>
+      // Nome novo: quem abrir o endereço antigo (fornexa.site) vai para o novo,
+      // mesmo quando o navegador mostra uma cópia guardada da página.
+      if (/(^|\.)fornexa\.site$/.test(location.hostname)) {
+        location.replace('https://fullestoque.com.br' + location.pathname + location.search + location.hash);
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
