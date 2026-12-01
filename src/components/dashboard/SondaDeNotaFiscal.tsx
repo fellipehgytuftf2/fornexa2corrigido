@@ -39,7 +39,7 @@ interface Resultado {
 /**
  * Dá para buscar a NF-e de um vendedor PJ pelo Mercado Livre?
  *
- * Pessoa física emite DC-e, e o FORNEXA já entrega o DACE ao fornecedor junto
+ * Pessoa física emite DC-e, e o FullEstoque já entrega o DACE ao fornecedor junto
  * da etiqueta. PJ emite NF-e, e disso o sistema não sabe nada — a caixa sai do
  * galpão sem documento fiscal, ou o vendedor manda por fora.
  *

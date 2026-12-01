@@ -471,7 +471,7 @@ export default function DashboardLayout() {
   const isDashboardHome = location.pathname === '/dashboard';
 
   const headerSubtitle = naAreaAdmin
-    ? 'Painel administrativo do FORNEXA.'
+    ? 'Painel administrativo do FullEstoque.'
     : isDashboardHome
     ? 'Vamos aumentar seu faturamento hoje? Seu próximo anúncio pode ser seu próximo lucro.'
     : 'Escolha produtos, prepare anúncios e acompanhe pedidos.';
@@ -485,7 +485,7 @@ export default function DashboardLayout() {
         </h1>
 
         <p className="text-gray-500 dark:text-slate-400 text-sm mt-2 max-w-xl mx-auto">
-          Esta área é exclusiva para administradores do FORNEXA. Você pode continuar usando catálogo, produtos, pedidos e financeiro normalmente.
+          Esta área é exclusiva para administradores do FullEstoque. Você pode continuar usando catálogo, produtos, pedidos e financeiro normalmente.
         </p>
 
         <button
@@ -525,7 +525,7 @@ export default function DashboardLayout() {
   const renderNavigation = () => {
 
     // O Painel admin tem barra escura com destaque amarelo, nos dois temas:
-    // é o jeito de saber, de relance, que se está mexendo no FORNEXA inteiro
+    // é o jeito de saber, de relance, que se está mexendo no FullEstoque inteiro
     // e não na própria loja.
     const corAtiva = naAreaAdmin
       ? 'bg-gold text-navy-900'
@@ -709,7 +709,7 @@ export default function DashboardLayout() {
     naAreaAdmin ? (
       <div className="p-6 border-b border-white/10">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-xl font-bold text-white">FORNEXA</h1>
+          <h1 className="text-xl font-bold text-white">FullEstoque</h1>
           <span className="px-2 py-0.5 rounded-md bg-gold text-navy-900 text-[11px] font-bold uppercase tracking-wider">
             Admin
           </span>
@@ -718,7 +718,7 @@ export default function DashboardLayout() {
       </div>
     ) : (
       <div className="p-6 border-b border-gray-200 dark:border-navy-700">
-        <h1 className="text-xl font-bold text-navy-900 dark:text-white">FORNEXA</h1>
+        <h1 className="text-xl font-bold text-navy-900 dark:text-white">FullEstoque</h1>
         <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">Área do vendedor</p>
       </div>
     );
@@ -896,7 +896,7 @@ export default function DashboardLayout() {
         </main>
       </div>
 
-      {/* Fora do <main> e por portal: é um recado do FORNEXA sobre a conta,
+      {/* Fora do <main> e por portal: é um recado do FullEstoque sobre a conta,
           não conteúdo da tela em que a pessoa está. Aparece uma vez, em
           qualquer página do painel — quem precisa ser avisado do endereço de
           remetente raramente abre Integrações por conta própria. */}

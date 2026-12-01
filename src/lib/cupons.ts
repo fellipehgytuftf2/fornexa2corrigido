@@ -1,11 +1,11 @@
 import { supabase } from './supabase';
 
 /**
- * Cupom de desconto da landing de oferta (fornexa.site/oferta).
+ * Cupom de desconto da landing de oferta (fullestoque.com.br/oferta).
  *
- * Cada influenciador tem um cupom (ex.: FORNEXA). Quem compra digita o cupom
+ * Cada influenciador tem um cupom (ex.: FullEstoque). Quem compra digita o cupom
  * na landing de oferta, ou chega por um link que já traz ele
- * (fornexa.site/oferta?cupom=FORNEXA). Na tela, a palavra "influenciador"
+ * (fullestoque.com.br/oferta?cupom=FullEstoque). Na tela, a palavra "influenciador"
  * não aparece: para quem compra é só um cupom de desconto.
  *
  * Os cupons moram na tabela `cupons` (migration 20261118220000). Admin e

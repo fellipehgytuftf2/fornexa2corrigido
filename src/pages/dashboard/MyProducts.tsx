@@ -222,7 +222,7 @@ export default function MyProducts() {
   };
 
   /**
-   * Anúncios cujo fornecedor está sem estoque. `true` quando o FORNEXA já
+   * Anúncios cujo fornecedor está sem estoque. `true` quando o FullEstoque já
    * pausou no Mercado Livre; `false` quando ainda está no ar.
    */
   const [semEstoque, setSemEstoque] = useState<Map<string, boolean>>(new Map());
@@ -553,7 +553,7 @@ export default function MyProducts() {
                           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                           <span>
                             {semEstoque.get(product.id)
-                              ? 'Pausado pelo FORNEXA: o fornecedor está sem estoque. Volta ao ar sozinho quando ele repor.'
+                              ? 'Pausado pelo FullEstoque: o fornecedor está sem estoque. Volta ao ar sozinho quando ele repor.'
                               : 'O fornecedor está sem estoque. Este anúncio será pausado no Mercado Livre para você não vender o que não existe.'}
                           </span>
                         </div>

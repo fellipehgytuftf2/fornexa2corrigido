@@ -1,5 +1,5 @@
 // Sincroniza os produtos extraidos com a tabela catalog_products do Supabase
-// de producao deste mesmo projeto (FORNEXA) -- ja em uso por vendedores de
+// de producao deste mesmo projeto (FullEstoque) -- ja em uso por vendedores de
 // verdade. Os produtos ficam vinculados ao fornecedor "MS Digital" na tabela
 // suppliers.
 //

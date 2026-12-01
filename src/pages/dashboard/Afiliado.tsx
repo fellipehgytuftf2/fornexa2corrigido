@@ -76,7 +76,7 @@ export default function Afiliado() {
       </div>
 
       <p className="text-sm text-gray-500 dark:text-slate-400 mt-1 mb-6">
-        Indique o FORNEXA e ganhe comissão por cada assinatura que vier do seu
+        Indique o FullEstoque e ganhe comissão por cada assinatura que vier do seu
         link.
       </p>
 
@@ -90,7 +90,7 @@ export default function Afiliado() {
       {!cadastro && (
         <div className="rounded-xl border border-gray-200 dark:border-navy-600 p-6 text-center">
           <p className="text-sm text-navy-900 dark:text-white font-medium">
-            Quer divulgar o FORNEXA?
+            Quer divulgar o FullEstoque?
           </p>
 
           <p className="text-xs text-gray-500 dark:text-slate-400 mt-2 mb-5 max-w-sm mx-auto leading-relaxed">
@@ -203,7 +203,7 @@ export default function Afiliado() {
           </div>
 
           <p className="text-xs text-gray-500 dark:text-slate-400 mt-3 leading-relaxed">
-            Quem abrir esse endereço vê a página do FORNEXA e compra por você.
+            Quem abrir esse endereço vê a página do FullEstoque e compra por você.
             Vale mandar por WhatsApp, colocar na bio ou fixar no seu conteúdo.
           </p>
         </div>

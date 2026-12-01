@@ -36,7 +36,7 @@ import { useTravaScrollDeFundo } from '../../lib/useTravaScrollDeFundo';
  *
  * O QUE FICA DE FORA
  *
- * Estoque: quem tem a mercadoria é o fornecedor, e o FORNEXA já pausa sozinho
+ * Estoque: quem tem a mercadoria é o fornecedor, e o FullEstoque já pausa sozinho
  * quando ela acaba. Categoria: o Mercado Livre limita a troca depois de
  * publicar.
  *
@@ -353,7 +353,7 @@ export default function EditarAnuncio({ anuncio, aoFechar, aoSalvar }: Props) {
   };
 
   /**
-   * Foto nova sobe para o armazenamento do FORNEXA, e o Mercado Livre a baixa
+   * Foto nova sobe para o armazenamento do FullEstoque, e o Mercado Livre a baixa
    * pelo endereço público na hora de salvar. Mesmo caminho da publicação.
    */
   const adicionarFotos = async (arquivos: FileList | null) => {
@@ -376,7 +376,7 @@ export default function EditarAnuncio({ anuncio, aoFechar, aoSalvar }: Props) {
       if (error) {
         setErroFoto(
           /row-level security|violates|permission/i.test(error.message)
-            ? 'Sua conta ainda não tem permissão para enviar fotos. Avise o suporte do FORNEXA.'
+            ? 'Sua conta ainda não tem permissão para enviar fotos. Avise o suporte do FullEstoque.'
             : `Não foi possível enviar a foto: ${error.message}`
         );
         break;
@@ -672,7 +672,7 @@ export default function EditarAnuncio({ anuncio, aoFechar, aoSalvar }: Props) {
                   )}
 
                   <p className="text-xs text-gray-500 dark:text-slate-400">
-                    Comissão e frete são a média medida nas vendas da FORNEXA para essa faixa de preço.
+                    Comissão e frete são a média medida nas vendas da FullEstoque para essa faixa de preço.
                   </p>
                 </Cartao>
 
@@ -870,7 +870,7 @@ export default function EditarAnuncio({ anuncio, aoFechar, aoSalvar }: Props) {
                     <div>
                       <p className="text-sm font-semibold text-navy-900 dark:text-white">Estoque pelo fornecedor</p>
                       <p className="text-xs text-gray-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                        A quantidade segue o estoque do fornecedor. Se acabar, a FORNEXA pausa o anúncio sozinha e reativa quando ele repor.
+                        A quantidade segue o estoque do fornecedor. Se acabar, a FullEstoque pausa o anúncio sozinha e reativa quando ele repor.
                       </p>
                     </div>
                   </div>

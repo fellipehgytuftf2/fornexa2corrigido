@@ -632,7 +632,7 @@ export default function DevolucoesFornecedor() {
                       {devolucao.vendedor_whatsapp && (
                         <a
                           href={`https://wa.me/55${devolucao.vendedor_whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
-                            `Olá! Chegou a devolução de "${devolucao.produto}" aqui no nosso CD. Preciso do código de autorização que o Mercado Livre te enviou para liberar o motorista. Pode mandar? Você também pode colar o código direto no FORNEXA, na tela de Pedidos.`
+                            `Olá! Chegou a devolução de "${devolucao.produto}" aqui no nosso CD. Preciso do código de autorização que o Mercado Livre te enviou para liberar o motorista. Pode mandar? Você também pode colar o código direto no FullEstoque, na tela de Pedidos.`
                           )}`}
                           target="_blank"
                           rel="noreferrer"

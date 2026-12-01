@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Animação Fornexa (catálogo → fornecedor → entrega), em loop.
+ * Animação FullEstoque (catálogo → fornecedor → entrega), em loop.
  * Carrega /fornexa-motion.html no computador e /fornexa-motion-mobile.html no celular.
  * Os dois arquivos ficam na pasta public/.
  */
@@ -21,7 +21,7 @@ export default function FornexaMotion() {
   }, []);
 
   return (
-    <section id="animacao" className="bg-navy-900 pt-4 pb-8" aria-label="Como a Fornexa funciona">
+    <section id="animacao" className="bg-navy-900 pt-4 pb-8" aria-label="Como a FullEstoque funciona">
       <div className={isMobile ? "max-w-[400px] mx-auto px-4" : "max-w-6xl mx-auto px-6"}>
         <div
           className="relative w-full overflow-hidden rounded-[24px] border border-white/10 shadow-[0_30px_90px_-40px_rgba(30,120,160,0.5)]"
@@ -30,7 +30,7 @@ export default function FornexaMotion() {
           <iframe
             key={isMobile ? "mobile" : "desktop"}
             src={isMobile ? "/fornexa-motion-mobile.html" : "/fornexa-motion.html"}
-            title="Animação: como a Fornexa funciona"
+            title="Animação: como a FullEstoque funciona"
             loading="lazy"
             scrolling="no"
             tabIndex={-1}

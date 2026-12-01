@@ -16,7 +16,7 @@ interface Resultado {
 }
 
 /**
- * Ensina ao FORNEXA a categoria do Mercado Livre de cada gaveta do catálogo.
+ * Ensina ao FullEstoque a categoria do Mercado Livre de cada gaveta do catálogo.
  *
  * Desde 22/10 o Mercado Livre não responde mais qual é a categoria de um
  * produto, e publicar passou a depender de uma categoria aprendida. Só que o

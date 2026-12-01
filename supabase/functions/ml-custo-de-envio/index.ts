@@ -9,7 +9,7 @@
 // Pela regra do Mercado Livre (Central de Ajuda, "Custos dos Envios"), o custo
 // de envio é cobrado em TODA venda feita por Coleta, Agência ou Full — mesmo
 // quando o comprador paga o frete. Depende do peso e das medidas da embalagem,
-// do preço e da reputação do vendedor. A FORNEXA supunha frete zero abaixo de
+// do preço e da reputação do vendedor. A FullEstoque supunha frete zero abaixo de
 // R$ 79 para quem não tinha frete grátis ligado, e isso nunca foi verdade.
 //
 // O próprio Mercado Livre responde o valor em

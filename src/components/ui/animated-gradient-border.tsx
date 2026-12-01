@@ -1,11 +1,11 @@
 import React, { CSSProperties, ReactNode, HTMLAttributes } from 'react';
 
 // ============================================================================
-// FORNEXA — AnimatedGradientBorder
+// FullEstoque — AnimatedGradientBorder
 // ============================================================================
 // Base técnica adaptada de um componente de borda com gradiente cônico
 // rotativo. A identidade visual foi inteiramente reconstruída para seguir o
-// design system da FORNEXA (navy + dourado), em vez das cores originais do
+// design system da FullEstoque (navy + dourado), em vez das cores originais do
 // componente de referência.
 //
 // Uso típico: envolver o mockup do dashboard na Hero para dar um contorno
@@ -35,7 +35,7 @@ interface AnimatedGradientBorderProps extends Omit<HTMLAttributes<HTMLDivElement
   style?: CSSProperties;
 }
 
-// Paleta padrão FORNEXA: tons de dourado institucional sobre fundo navy,
+// Paleta padrão FullEstoque: tons de dourado institucional sobre fundo navy,
 // em vez das cores do componente original (vermelho/roxo de exemplo).
 const fornexaGradientColors = {
   primary: '#8A6D1F', // dourado escuro (base do gradiente)

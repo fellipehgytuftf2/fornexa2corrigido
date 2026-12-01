@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — ml-webhook-receiver
+// FullEstoque — ml-webhook-receiver
 // ============================================================================
 // Objetivo: receber as notificações (webhooks) que o PRÓPRIO Mercado Livre
 // envia automaticamente quando algo muda em um pedido (topic "orders_v2"),
@@ -8,7 +8,7 @@
 //
 // IMPORTANTE — configuração no Supabase:
 //   Esta função é chamada pelo Mercado Livre, não pelo front-end do
-//   FORNEXA. Ela precisa ser deployada com "Verify JWT" DESLIGADO, senão o
+//   FullEstoque. Ela precisa ser deployada com "Verify JWT" DESLIGADO, senão o
 //   próprio Supabase bloqueia a chamada do Mercado Livre com 401 antes de
 //   chegar no nosso código (o ML não manda nenhum token de usuário).
 //
@@ -169,7 +169,7 @@ Deno.serve(async (req: Request) => {
      * na mão do comprador DEPOIS de ele receber — arrependimento, defeito,
      * produto errado — e disso o envio não diz nada, porque ele foi entregue.
      *
-     * Essa metade vive no canal de pós-venda do Mercado Livre, que o FORNEXA
+     * Essa metade vive no canal de pós-venda do Mercado Livre, que o FullEstoque
      * não escutava. Era o pedaço que ainda dependia de alguém ler e-mail.
      *
      * Os tópicos chegam com nomes diferentes conforme o que o aplicativo
@@ -215,7 +215,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    // 2. Encontrar a qual vendedor do FORNEXA este ml_user_id pertence
+    // 2. Encontrar a qual vendedor do FullEstoque este ml_user_id pertence
     const { data: connection, error: connectionError } = await supabase
       .from("ml_connections")
       .select("*")
@@ -241,7 +241,7 @@ Deno.serve(async (req: Request) => {
           .from("webhook_events")
           .update({
             status: "erro",
-            erro_mensagem: `Nenhuma conexão FORNEXA encontrada para ml_user_id ${mlUserIdRaw}`,
+            erro_mensagem: `Nenhuma conexão FullEstoque encontrada para ml_user_id ${mlUserIdRaw}`,
             processado_em: new Date().toISOString(),
           })
           .eq("id", webhookEventId);
@@ -523,7 +523,7 @@ Deno.serve(async (req: Request) => {
     // página HTML. `.json()` direto estourava `SyntaxError: Unexpected token
     // '<'`, o erro caía no catch geral lá de baixo e ia cru para a tela de
     // Pedidos do vendedor — uma mensagem que não explica nada e faz parecer
-    // defeito do FORNEXA.
+    // defeito do FullEstoque.
     const corpoDoPedido = await orderDetailResponse.text();
 
     const mlOrder = comoJson(corpoDoPedido);
@@ -593,7 +593,7 @@ Deno.serve(async (req: Request) => {
       // 'ignorado', nao 'erro'.
       //
       // Venda de anuncio que nao esta em Meus Produtos — criado direto no
-      // Mercado Livre, ou de antes do FORNEXA. Nao e falha nossa: nao ha o que
+      // Mercado Livre, ou de antes do FullEstoque. Nao e falha nossa: nao ha o que
       // processar, o pedido nao e daqui.
       //
       // Chamar isso de erro custava caro dos dois lados. Em 22/09/2026 eram
@@ -601,7 +601,7 @@ Deno.serve(async (req: Request) => {
       // de tudo que a tabela guardava — e as falhas de verdade ficavam
       // enterradas no meio. Do lado do vendedor, a tela de Pedidos mostrava
       // alarme vermelho pedindo para ele "corrigir" uma venda que nunca foi
-      // do FORNEXA.
+      // do FullEstoque.
       //
       // A linha continua gravada, com a mensagem, para quem quiser auditar.
       if (webhookEventId) {

@@ -356,7 +356,7 @@ function motivoPeloSubstatus(
 
   const motivos: Record<string, string> = {
     invoice_pending:
-      'Falta a Declaração de Conteúdo (DC-e) deste pedido. Avise o vendedor: no FORNEXA, em Pedidos, ele emite pelo botão Emitir DC-e — e a etiqueta libera na sequência.',
+      'Falta a Declaração de Conteúdo (DC-e) deste pedido. Avise o vendedor: no FullEstoque, em Pedidos, ele emite pelo botão Emitir DC-e — e a etiqueta libera na sequência.',
 
     fraudulent:
       'O Mercado Livre bloqueou este envio por suspeita de fraude. NÃO despache este pedido: o pagamento pode ser revertido e a mercadoria se perde.',
@@ -376,7 +376,7 @@ function traduzErroMl(status: number, corpo: string): string {
   if (status === 403) {
     return (
       'O Mercado Livre recusou o acesso à etiqueta. Normalmente é permissão ' +
-      'na conta do vendedor. Avise o suporte do FORNEXA.'
+      'na conta do vendedor. Avise o suporte do FullEstoque.'
     );
   }
 
@@ -390,13 +390,13 @@ function traduzErroMl(status: number, corpo: string): string {
   if (corpo.includes('NOT_PRINTABLE_STATUS') || corpo.includes('SHPLAB0200')) {
     return (
       'A etiqueta ainda não foi liberada pelo Mercado Livre para este envio. ' +
-      'Avise o suporte do FORNEXA para descobrirmos o motivo exato.'
+      'Avise o suporte do FullEstoque para descobrirmos o motivo exato.'
     );
   }
 
   // O corpo cru fica no log, não na tela. Ele é JSON do Mercado Livre e não
   // ajuda quem está separando pedido.
-  return `O Mercado Livre recusou a solicitação (${status}). Se continuar, avise o suporte do FORNEXA.`;
+  return `O Mercado Livre recusou a solicitação (${status}). Se continuar, avise o suporte do FullEstoque.`;
 }
 
 Deno.serve(async (req: Request) => {
@@ -510,7 +510,7 @@ Deno.serve(async (req: Request) => {
       {
         error:
           'Esta venda é Flex e o vendedor ainda não confirmou o cadastro na sua ' +
-          'transportadora. A etiqueta libera assim que ele confirmar no FORNEXA — ' +
+          'transportadora. A etiqueta libera assim que ele confirmar no FullEstoque — ' +
           'ele já está vendo o aviso com o contato dela.',
       },
       409
@@ -691,7 +691,7 @@ Deno.serve(async (req: Request) => {
             .filter(Boolean)
             .join('/')}. A etiqueta fica bloqueada até o vendedor corrigir o ` +
           'endereço de origem na conta dele do Mercado Livre. Avise-o: é em ' +
-          'Configurações → Meu perfil → Endereços, e no FORNEXA o endereço ' +
+          'Configurações → Meu perfil → Endereços, e no FullEstoque o endereço ' +
           'certo está pronto para copiar, em Integrações.',
         origem_errada: true,
       },

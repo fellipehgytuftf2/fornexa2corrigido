@@ -12,7 +12,7 @@
 // e o item perdido descrito abaixo não acontece na prática. A varredura fica
 // para refazer a conta quando a dúvida voltar.
 //
-// O FORNEXA cria UM pedido por venda, lendo só `order_items[0]`. Se uma venda
+// O FullEstoque cria UM pedido por venda, lendo só `order_items[0]`. Se uma venda
 // tiver dois produtos diferentes, o segundo não existe aqui: não aparece para
 // o vendedor, não aparece para o fornecedor, e ninguém reclama de um pedido
 // que nunca viu. É o tipo de defeito que não chega pelo suporte.
@@ -187,7 +187,7 @@ Deno.serve(async (req: Request) => {
   const conclusao =
     comMaisDeUmItem.length === 0
       ? `Nenhuma das ${vendas.length} vendas mais recentes tem mais de um produto. O defeito existe no código, mas não está acontecendo nesta conta.`
-      : `${comMaisDeUmItem.length} das ${vendas.length} vendas mais recentes têm mais de um produto, e ${itensPerdidos} produto(s) não viraram pedido no FORNEXA.`;
+      : `${comMaisDeUmItem.length} das ${vendas.length} vendas mais recentes têm mais de um produto, e ${itensPerdidos} produto(s) não viraram pedido no FullEstoque.`;
 
   await admin.from('log_integracao_ml').insert({
     contexto: 'varredura-multi-item',

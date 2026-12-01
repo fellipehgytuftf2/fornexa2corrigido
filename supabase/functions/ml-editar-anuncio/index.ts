@@ -8,7 +8,7 @@
 //   { acao: 'ler', user_product_id }
 //     Devolve o anúncio como o Mercado Livre o tem agora: título, preço,
 //     descrição, fotos, status, vendas e visitas dos últimos 30 dias. A tela
-//     de edição abre com isto, e não com a cópia do FORNEXA — o vendedor pode
+//     de edição abre com isto, e não com a cópia do FullEstoque — o vendedor pode
 //     ter mexido direto no Mercado Livre.
 //
 //   { acao: 'salvar', user_product_id, mudancas: { preco?, titulo?,
@@ -22,7 +22,7 @@
 // vendas de novo antes de mandar o título: a tela pode estar aberta há horas.
 //
 // Estoque fica de fora de propósito: quem tem a mercadoria é o fornecedor, e
-// o FORNEXA já pausa sozinho quando ela acaba (ml-pausar-sem-estoque).
+// o FullEstoque já pausa sozinho quando ela acaba (ml-pausar-sem-estoque).
 //
 // SEGURANÇA
 //
@@ -529,7 +529,7 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  // A cópia do FORNEXA acompanha o que o Mercado Livre aceitou. Falhar aqui
+  // A cópia do FullEstoque acompanha o que o Mercado Livre aceitou. Falhar aqui
   // não desfaz nada lá: o anúncio já está certo, só a lista fica atrasada até
   // a próxima leitura.
   const copia: Record<string, unknown> = {};

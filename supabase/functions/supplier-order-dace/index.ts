@@ -199,7 +199,7 @@ Deno.serve(async (req: Request) => {
     });
 
     return json(
-      { error: 'Não foi possível baixar o DACE agora. Avise o suporte do FORNEXA.' },
+      { error: 'Não foi possível baixar o DACE agora. Avise o suporte do FullEstoque.' },
       pdfResposta.status
     );
   }

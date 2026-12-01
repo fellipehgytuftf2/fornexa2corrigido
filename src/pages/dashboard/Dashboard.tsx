@@ -396,7 +396,7 @@ export default function Dashboard({ darkMode }: DashboardProps) {
             </p>
 
             <p className="text-yellow-700 dark:text-yellow-400 text-sm mt-1">
-              Prepare a conexão em Integrações para seguir o fluxo de anúncio do FORNEXA.
+              Prepare a conexão em Integrações para seguir o fluxo de anúncio do FullEstoque.
             </p>
           </div>
 

@@ -499,7 +499,7 @@ export default function Integrations() {
 
                           <p className="text-sm text-red-700 dark:text-red-300 mt-1.5 leading-relaxed">
                             Enquanto isso, qualquer anúncio será recusado — pelo
-                            FORNEXA ou pelo painel do próprio Mercado Livre. A
+                            FullEstoque ou pelo painel do próprio Mercado Livre. A
                             pendência é no cadastro da conta e só você pode
                             resolver.
                           </p>
@@ -608,7 +608,7 @@ export default function Integrations() {
                 {/* O Mercado Livre não pergunta em qual conta conectar: aprova
                     sozinho a que já estiver logada no navegador. Quem tem duas
                     contas conecta a errada, e ao tentar de novo conecta a
-                    errada outra vez — parece defeito do FORNEXA e é sessão do
+                    errada outra vez — parece defeito do FullEstoque e é sessão do
                     navegador. Não existe parâmetro na API deles para forçar a
                     escolha.
 

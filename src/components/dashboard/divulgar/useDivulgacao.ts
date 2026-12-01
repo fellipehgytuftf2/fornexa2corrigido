@@ -39,7 +39,7 @@ export const formatarReais = (valor?: number | null) =>
  * As frases do botão "Gerar com IA". Cada uma recebe o título e o preço do
  * anúncio, e o link vai sempre no fim.
  *
- * Nenhuma promete o que o FORNEXA não sabe: nada de "últimas unidades",
+ * Nenhuma promete o que o FullEstoque não sabe: nada de "últimas unidades",
  * "frete grátis" ou "entrega amanhã" — isso depende do anúncio e do
  * comprador, e frase que mente é denúncia no grupo.
  */

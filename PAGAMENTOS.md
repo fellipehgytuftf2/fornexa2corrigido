@@ -32,13 +32,13 @@ No painel `app.applyfy.com.br`, crie:
 
 | Produto | Preço | Cobrança |
 |---|---|---|
-| FORNEXA Básico | R$ 139,00 | mensal, recorrente |
-| FORNEXA Premium | R$ 229,00 | pagamento único |
+| FullEstoque Básico | R$ 139,00 | mensal, recorrente |
+| FullEstoque Premium | R$ 229,00 | pagamento único |
 
 **Na configuração de cada produto, aponte a página de obrigado para:**
 
 ```
-https://fornexa.site/register
+https://fullestoque.com.br/register
 ```
 
 Isso é o que fecha o ciclo: a pessoa paga, cai no cadastro, cria a conta com o

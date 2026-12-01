@@ -5,7 +5,7 @@
 //
 // POR QUE
 //
-// O FORNEXA passou a escutar o canal de pós-venda para abrir sozinho a
+// O FullEstoque passou a escutar o canal de pós-venda para abrir sozinho a
 // devolução que o comprador pede depois de receber. Só que a notificação desse
 // canal é rara: ela só nasce quando alguém reclama de verdade. Esperar por ela
 // para descobrir que a permissão estava errada significa descobrir no pior dia

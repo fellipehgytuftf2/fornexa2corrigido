@@ -27,7 +27,7 @@ interface FornecedorPolitica {
  * Repasses em aberto e política de pagamento de cada fornecedor.
  *
  * Nenhum código impede um vendedor de receber do marketplace e não repassar —
- * o dinheiro nunca passa pela FORNEXA. O que esta tela dá é a única coisa que
+ * o dinheiro nunca passa pela FullEstoque. O que esta tela dá é a única coisa que
  * a plataforma realmente tem: enxergar quem está devendo, e poder cortar o
  * acesso de quem age de má-fé.
  */
@@ -113,7 +113,7 @@ export default function RepassesAdmin() {
       </div>
 
       <p className="text-sm text-gray-500 dark:text-slate-400 mb-6">
-        O dinheiro da venda nunca passa pela FORNEXA — quem paga o fornecedor é o
+        O dinheiro da venda nunca passa pela FullEstoque — quem paga o fornecedor é o
         vendedor, por fora. Esta lista é o que a plataforma consegue ver.
       </p>
 

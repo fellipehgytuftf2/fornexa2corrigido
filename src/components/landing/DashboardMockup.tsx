@@ -20,7 +20,7 @@ export default function DashboardMockup() {
             </div>
             <div className="flex-1 mx-4">
               <div className="bg-navy-800 rounded-md px-4 py-1.5 text-slate-500 text-sm text-center font-mono">
-                app.fornexa.io/dashboard
+                app.fullestoque.com.br/dashboard
               </div>
             </div>
             <div className="w-8" />
@@ -34,7 +34,7 @@ export default function DashboardMockup() {
                 <div className="w-7 h-7 bg-black rounded flex items-center justify-center">
                   <span className="text-white font-bold text-xs">F</span>
                 </div>
-                <span className="text-black font-semibold text-sm">FORNEXA</span>
+                <span className="text-black font-semibold text-sm">FullEstoque</span>
               </div>
 
               <nav className="space-y-1">

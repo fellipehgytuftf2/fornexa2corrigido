@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 
 const PERGUNTAS = [
   {
-    pergunta: 'O que é a FORNEXA, na prática?',
+    pergunta: 'O que é a FullEstoque, na prática?',
     resposta:
       'Uma plataforma com catálogo de produtos prontos, com foto, título e descrição. Você escolhe o produto, define sua margem e publica no Mercado Livre.',
   },
@@ -25,7 +25,7 @@ const PERGUNTAS = [
   {
     pergunta: 'Como recebo o acesso depois do pagamento?',
     resposta:
-      'Crie sua conta na FORNEXA com o mesmo e-mail usado na compra. O sistema reconhece o pagamento e libera o acesso.',
+      'Crie sua conta na FullEstoque com o mesmo e-mail usado na compra. O sistema reconhece o pagamento e libera o acesso.',
   },
   {
     pergunta: 'Qual a diferença entre o plano mensal e o vitalício?',

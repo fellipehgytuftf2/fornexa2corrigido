@@ -6,7 +6,7 @@ export default function FinalCTA() {
     <section id="comecar" className="bg-navy-900 py-24 scroll-mt-28">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <h2 className="text-white text-4xl md:text-5xl font-bold mb-4">
-          Cada dia sem a FORNEXA é{' '}
+          Cada dia sem a FullEstoque é{' '}
           <span className="text-gold">dinheiro deixado na mesa</span>.
         </h2>
         <p className="text-slate-400 text-lg mb-10">

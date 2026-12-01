@@ -145,7 +145,7 @@ function interpretaModo(envio: Record<string, unknown>): string {
 
   return `Modo de envio não reconhecido (${mode || 'sem modo'}${
     logisticType ? `, ${logisticType}` : ''
-  }). Avise o suporte do FORNEXA com o número deste pedido.`;
+  }). Avise o suporte do FullEstoque com o número deste pedido.`;
 }
 
 Deno.serve(async (req: Request) => {

@@ -174,7 +174,7 @@ export default function AdminCatalogo() {
     const link = document.createElement('a');
 
     link.href = url;
-    link.download = 'modelo-catalogo-fornexa.csv';
+    link.download = 'modelo-catalogo-fullestoque.csv';
     link.click();
 
     URL.revokeObjectURL(url);
@@ -907,7 +907,7 @@ export default function AdminCatalogo() {
         </h1>
 
         <p className="text-gray-500 dark:text-slate-400 text-sm mt-2 max-w-xl mx-auto">
-          Esta área é exclusiva para administradores do FORNEXA. Você pode continuar usando o catálogo, produtos, pedidos e financeiro normalmente.
+          Esta área é exclusiva para administradores do FullEstoque. Você pode continuar usando o catálogo, produtos, pedidos e financeiro normalmente.
         </p>
 
         <Link
@@ -929,7 +929,7 @@ export default function AdminCatalogo() {
           </h1>
 
           <p className="text-gray-500 dark:text-slate-400 text-sm mt-1">
-            Cadastre produtos reais, vincule fornecedores e controle o catálogo do FORNEXA.
+            Cadastre produtos reais, vincule fornecedores e controle o catálogo do FullEstoque.
           </p>
         </div>
 

@@ -9,7 +9,7 @@ import {
 export default function Plans({ codigoAfiliado }: { codigoAfiliado?: string }) {
   const [planos, setPlanos] = useState(PLANOS);
 
-  // Quem chegou por fornexa.site/CODIGO compra no checkout daquele afiliado.
+  // Quem chegou por fullestoque.com.br/CODIGO compra no checkout daquele afiliado.
   // Sem código na rota é o endereço principal: checkout da casa, sempre.
   const codigo = codigoAfiliado;
 
@@ -19,7 +19,7 @@ export default function Plans({ codigoAfiliado }: { codigoAfiliado?: string }) {
 
   const [basico, premium] = planos;
 
-  // Os botões levam ao checkout da FORNEXA (/checkout). É lá que a pessoa
+  // Os botões levam ao checkout da FullEstoque (/checkout). É lá que a pessoa
   // escreve nome e e-mail; de lá ela segue para a Applyfy já com os dois
   // preenchidos.
 

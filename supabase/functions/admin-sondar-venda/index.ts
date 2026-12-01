@@ -11,7 +11,7 @@
 // o pedido existe noutro estado, ou o pedido nunca foi criado. Sem olhar a
 // venda do lado do Mercado Livre, as três se parecem.
 //
-// A suspeita que motivou isto: o FORNEXA cria UM pedido por venda, lendo só o
+// A suspeita que motivou isto: o FullEstoque cria UM pedido por venda, lendo só o
 // primeiro item (`order_items[0]`). Venda com dois produtos diferentes perde o
 // segundo — ele não aparece para o vendedor nem para o fornecedor, porque não
 // existe. Esta sonda prova ou derruba isso em cada caso real.
@@ -174,7 +174,7 @@ Deno.serve(async (req: Request) => {
       ok: true,
       venda: numeroDaVenda,
       conclusao:
-        'Nenhum pedido com este número existe no FORNEXA. A venda nunca entrou, ou entrou com outro número.',
+        'Nenhum pedido com este número existe no FullEstoque. A venda nunca entrou, ou entrou com outro número.',
       pedidos_aqui: [],
       itens_do_mercado_livre: null,
     });
@@ -252,7 +252,7 @@ Deno.serve(async (req: Request) => {
       quantidade: item?.quantity ?? null,
       preco: item?.unit_price ?? null,
       // O pedido correspondente aqui, quando existe. É esta coluna que mostra
-      // o item perdido: anúncio que a venda tem e o FORNEXA não.
+      // o item perdido: anúncio que a venda tem e o FullEstoque não.
       virou_pedido: conhecidos.some((p) => {
         const anuncio = anuncioDoPedido(p);
         return Boolean(anuncio) && anuncio === idDoAnuncio;
@@ -266,7 +266,7 @@ Deno.serve(async (req: Request) => {
 
   const conclusao =
     perdidos.length > 0
-      ? `A venda tem ${itensLidos.length} item(ns) e ${perdidos.length} deles não virou pedido no FORNEXA. É o caso do item perdido.`
+      ? `A venda tem ${itensLidos.length} item(ns) e ${perdidos.length} deles não virou pedido no FullEstoque. É o caso do item perdido.`
       : `Todos os ${itensLidos.length} item(ns) desta venda existem como pedido aqui.`;
 
   await admin.from('log_integracao_ml').insert({

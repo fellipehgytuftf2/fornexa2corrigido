@@ -1,4 +1,4 @@
-# FORNEXA
+# FullEstoque
 
 Plataforma de dropshipping que liga **vendedores do Mercado Livre** a **fornecedores reais**, automatizando o caminho entre a venda e o despacho.
 
@@ -32,7 +32,7 @@ O vendedor escolhe um produto do catálogo, define a margem e publica no Mercado
 | **Pedidos** | Pagar o fornecedor, acompanhar envio, abrir e acompanhar devolução |
 | **Financeiro** | Lucro apurado com taxa e frete reais do Mercado Livre |
 | **Integrações** | Conectar a conta do ML, endereço de origem e formato da etiqueta |
-| **Chamados / Suporte** | Conversa com o fornecedor (por pedido) e com a equipe FORNEXA |
+| **Chamados / Suporte** | Conversa com o fornecedor (por pedido) e com a equipe FullEstoque |
 | **Configurações** | Perfil, WhatsApp, DC-e automática, nicho do catálogo |
 
 ### Portal do fornecedor (`/fornecedor`)
@@ -231,7 +231,7 @@ O projeto é um SPA em Vite mais funções serverless em `api/`.
 2. **Framework preset:** Vite · **Build:** `npm run build` · **Output:** `dist`
 3. **Node version:** 24.x (o `package.json` já declara em `engines`)
 4. Cadastre as variáveis do front (`VITE_*`) e as de `api/` em *Settings → Environment Variables*
-5. Aponte o domínio (hoje `fornexa.site`, com DNS na Hostinger)
+5. Aponte o domínio (hoje `fullestoque.com.br`, com DNS na Hostinger)
 
 O `vercel.json` já cuida de três coisas:
 

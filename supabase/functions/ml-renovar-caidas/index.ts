@@ -10,7 +10,7 @@
 // poderiam voltar sozinhas. Ninguém tentava: a renovação só roda quando o
 // vendedor faz alguma coisa no sistema (publica, abre a tela, recebe webhook).
 // Quem não entra, fica caído; e conta caída não recebe pedido, não publica e
-// não deixa o FORNEXA pausar anúncio sem estoque — 67 dos 170 anúncios que
+// não deixa o FullEstoque pausar anúncio sem estoque — 67 dos 170 anúncios que
 // falharam ao pausar falharam exatamente por isso.
 //
 // O QUE ELA FAZ

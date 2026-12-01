@@ -19,7 +19,7 @@
 //
 // POST no mesmo caminho respondeu 404 com a mensagem genérica de rota
 // inexistente do Mercado Livre, diferente do 404 com conteúdo próprio que
-// provou a existência da API de DC-e. Não há como o FORNEXA gravar o endereço
+// provou a existência da API de DC-e. Não há como o FullEstoque gravar o endereço
 // de venda de outra conta.
 //
 // Por isso a tela entrega o endereço pronto para copiar, e esta função só

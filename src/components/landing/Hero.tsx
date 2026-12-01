@@ -80,7 +80,7 @@ export default function Hero() {
               className="text-base md:text-lg lg:text-xl text-slate-400 max-w-xl lg:max-w-2xl mx-auto mb-8 lg:mb-10 font-normal leading-relaxed animate-fade-in"
               style={{ animationDelay: '0.1s' }}
             >
-              Escolha o produto e anuncie. O resto (estoque, preço e pedido) a FORNEXA
+              Escolha o produto e anuncie. O resto (estoque, preço e pedido) a FullEstoque
               resolve sozinha.
             </p>
 

@@ -3,7 +3,7 @@
 //
 // Remove o acesso de um fornecedor ao Portal do Fornecedor.
 //
-// Só um admin do FORNEXA pode chamar. A função:
+// Só um admin do FullEstoque pode chamar. A função:
 //   1. confirma que quem chamou está logado e tem profiles.role = 'admin'
 //   2. confirma que o fornecedor existe e tem acesso criado
 //   3. apaga a conta do Supabase Auth

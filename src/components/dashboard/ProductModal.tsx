@@ -188,12 +188,12 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
   const [publishErrorDetalhe, setPublishErrorDetalhe] = useState('');
 
   /**
-   * Dados que a categoria do Mercado Livre exige e a FORNEXA não tem (idade
+   * Dados que a categoria do Mercado Livre exige e a FullEstoque não tem (idade
    * mínima, quantidade de peças, medidas...). A publicação devolve a lista e
    * a tela pergunta ao vendedor, em vez de mandar ele chamar o suporte.
    */
   const [atributosFaltando, setAtributosFaltando] = useState<AtributoFaltando[]>([]);
-  /** O que a FORNEXA preencheu sozinha (idade 3 anos), para ir junto no botão. */
+  /** O que a FullEstoque preencheu sozinha (idade 3 anos), para ir junto no botão. */
   const [atributosAutomaticosGuardados, setAtributosAutomaticosGuardados] = useState<Record<string, string>>({});
   const [valoresDosAtributos, setValoresDosAtributos] = useState<
     Record<string, { numero: string; unidade: string; texto: string }>
@@ -509,7 +509,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
         setEnviandoFoto(false);
         setErroFoto(
           /row-level security|violates|permission/i.test(error.message)
-            ? 'Sua conta ainda não tem permissão para enviar fotos. Avise o suporte do FORNEXA — é ajuste do nosso lado, não da sua conta.'
+            ? 'Sua conta ainda não tem permissão para enviar fotos. Avise o suporte do FullEstoque — é ajuste do nosso lado, não da sua conta.'
             : `Não foi possível enviar a foto: ${error.message}`
         );
         return;
@@ -625,7 +625,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
         // vazio e a publicação preferia o anúncio Grátis quando a conta
         // tinha — pouca exposição e uma conta diferente da que ele viu.
         listing_type_id: listingTypeId ?? (tipoAnuncio === 'premium' ? 'gold_pro' : 'gold_special'),
-        // O que o vendedor informou para os atributos que a FORNEXA não tem.
+        // O que o vendedor informou para os atributos que a FullEstoque não tem.
         atributos_informados: {
           ...Object.fromEntries(
             atributosFaltando
@@ -691,7 +691,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
          *
          * É o "Recomendado a partir dos 3 anos" das embalagens de brinquedo,
          * e era o que mais travava publicação (333 tentativas). Decisão do
-         * dono da FORNEXA em 27/11/2026: preencher sozinho. Se a descrição
+         * dono da FullEstoque em 27/11/2026: preencher sozinho. Se a descrição
          * do fornecedor traz outra idade, a função de publicar já usa a dela
          * antes de chegar aqui.
          */
@@ -705,7 +705,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
 
         const lista = recebida.filter((atributo) => !(atributo.id in automaticos));
 
-        // Só faltava o que a FORNEXA preenche sozinha: publica de novo na hora,
+        // Só faltava o que a FullEstoque preenche sozinha: publica de novo na hora,
         // sem mostrar caixa nenhuma. Uma vez só — se voltar, a caixa aparece.
         if (lista.length === 0 && !atributosAutomaticos) {
           await handlePublish(listingTypeId, automaticos);
@@ -881,7 +881,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
                   </p>
 
                   <p className="text-yellow-700 dark:text-yellow-400 text-sm mt-1">
-                    Para seguir o fluxo correto do FORNEXA, primeiro vá até Integrações e prepare a conexão do Mercado Livre.
+                    Para seguir o fluxo correto do FullEstoque, primeiro vá até Integrações e prepare a conexão do Mercado Livre.
                   </p>
                 </div>
               </div>

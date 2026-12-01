@@ -163,7 +163,7 @@ export default function SondaDeVenda() {
 
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             Pergunta ao Mercado Livre o que a venda tem e compara com o que existe no
-            FORNEXA. Responde quando um vendedor diz que o pedido sumiu.
+            FullEstoque. Responde quando um vendedor diz que o pedido sumiu.
           </p>
         </div>
       </div>
@@ -255,7 +255,7 @@ export default function SondaDeVenda() {
               {(resultado.pedidos_aqui?.length ?? 0) > 0 && (
                 <details className="text-xs rounded-lg border border-slate-200 dark:border-slate-700 p-3">
                   <summary className="cursor-pointer text-slate-600 dark:text-slate-300">
-                    {resultado.pedidos_aqui?.length} pedido(s) desta venda no FORNEXA
+                    {resultado.pedidos_aqui?.length} pedido(s) desta venda no FullEstoque
                   </summary>
 
                   <pre className="mt-2 overflow-auto max-h-64 text-slate-500 dark:text-slate-400">
@@ -276,7 +276,7 @@ export default function SondaDeVenda() {
         </p>
 
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          O FORNEXA cria um pedido por venda, lendo só o primeiro produto. Esta varredura
+          O FullEstoque cria um pedido por venda, lendo só o primeiro produto. Esta varredura
           olha as 50 vendas mais recentes de um vendedor e diz quantos produtos ficaram
           sem pedido aqui.
         </p>

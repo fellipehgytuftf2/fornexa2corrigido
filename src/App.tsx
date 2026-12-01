@@ -245,13 +245,13 @@ function ProtectedRoute({ children }: ProtectedRouteProps) {
 
 /**
  * A mesma landing page, com os botões de comprar trocados pelo checkout do
- * afiliado dono do endereço — fornexa.site/joao vende no checkout do João.
+ * afiliado dono do endereço — fullestoque.com.br/joao vende no checkout do João.
  *
  * Só abre se o afiliado estiver ativo (aceito e com os dois checkouts).
  * Endereço inventado, afiliado removido ou ainda sem checkout mostra que o
  * link não está ativo, e o código NÃO fica guardado no navegador.
  *
- * O endereço FICA. Antes ele era trocado por fornexa.site/ assim que a
+ * O endereço FICA. Antes ele era trocado por fullestoque.com.br/ assim que a
  * conferência passava, e o afiliado perdia a própria página: o link que ele
  * divulgava sumia da barra no primeiro segundo. Agora a landing é servida
  * ali mesmo, em /paulo, e é dele enquanto estiver aberta.
@@ -464,7 +464,7 @@ function App() {
             caixa de cupom aberta. PRÉVIA (feat/cupom-influenciador). */}
         <Route path="/oferta" element={<LandingPage oferta />} />
 
-        {/* fornexa.site/joao — o link que o afiliado divulga. Só pega
+        {/* fullestoque.com.br/joao — o link que o afiliado divulga. Só pega
             endereço de um pedaço só (sem barra), então nunca esbarra em
             /dashboard, /fornecedor etc., que são rotas de verdade. */}
         <Route path=":codigoAfiliado" element={<LandingComCodigoDeAfiliado />} />

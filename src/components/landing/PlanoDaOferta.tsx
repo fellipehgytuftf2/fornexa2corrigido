@@ -12,7 +12,7 @@ import {
 } from '../../lib/cupons';
 
 /**
- * Os planos da landing de oferta (fornexa.site/oferta).
+ * Os planos da landing de oferta (fullestoque.com.br/oferta).
  *
  * Aqui os planos aparecem pelo dobro — Básico R$ 338/mês e Premium R$ 594 —
  * e o cupom do influenciador (a maioria de 50%) traz cada um de volta ao

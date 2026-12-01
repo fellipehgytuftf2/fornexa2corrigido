@@ -1,5 +1,5 @@
 // ============================================================================
-// FORNEXA — applyfy-webhook
+// FullEstoque — applyfy-webhook
 // ============================================================================
 // Recebe o aviso de pagamento da Applyfy e libera o acesso do comprador.
 //

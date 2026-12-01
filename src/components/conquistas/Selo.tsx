@@ -17,7 +17,7 @@ import {
  * POR QUE DESENHADO AQUI, E NÃO UMA IMAGEM
  *
  * Selo em PNG precisa de uma arte por conquista, por tamanho e por tema — e o
- * FORNEXA tem claro e escuro. Desenhado, o mesmo componente serve os oito
+ * FullEstoque tem claro e escuro. Desenhado, o mesmo componente serve os oito
  * selos, cresce sem borrar e troca de cor com o tema.
  *
  * POR QUE NÃO PARECE O SELO DE VERIFICADO

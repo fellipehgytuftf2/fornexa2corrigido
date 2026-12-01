@@ -343,7 +343,7 @@ export default function RecebimentoFornecedor({ onTrocarSenha }: Props) {
 
         <p className="text-sm text-slate-400 mt-3 leading-relaxed">
           Confira contra a tela de chaves do seu banco. O dinheiro vai direto do
-          banco do vendedor para o seu — o FORNEXA não passa no meio e não tem
+          banco do vendedor para o seu — o FullEstoque não passa no meio e não tem
           como desfazer um envio para a chave errada.
         </p>
       </div>
@@ -650,7 +650,7 @@ export default function RecebimentoFornecedor({ onTrocarSenha }: Props) {
         </p>
 
         <p className="text-sm text-slate-400 mt-1 leading-relaxed">
-          A senha de entrada neste portal. Só você a conhece — nem o FORNEXA
+          A senha de entrada neste portal. Só você a conhece — nem o FullEstoque
           consegue vê-la.
         </p>
 

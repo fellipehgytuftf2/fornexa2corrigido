@@ -19,7 +19,7 @@
 // O QUE ELA NUNCA FAZ
 //
 // Reativar anúncio que ela não pausou. A marca `pausado_sem_estoque_em` separa
-// a pausa do FORNEXA da pausa do vendedor.
+// a pausa do FullEstoque da pausa do vendedor.
 //
 // O CUSTO
 //

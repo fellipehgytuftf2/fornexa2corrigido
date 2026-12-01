@@ -13,11 +13,11 @@ interface Aviso {
 }
 
 /**
- * O aviso do FORNEXA, uma vez por vendedor.
+ * O aviso do FullEstoque, uma vez por vendedor.
  *
  * Existe porque algumas mudanças exigem que o vendedor FAÇA alguma coisa, e
  * ninguém abre a tela onde a coisa está. O primeiro caso foi o endereço de
- * remetente: quem já usava o sistema configurou a loja quando o FORNEXA ainda
+ * remetente: quem já usava o sistema configurou a loja quando o FullEstoque ainda
  * não falava disso, e segue despachando errado sem saber.
  *
  * Aparece uma vez. Fechar registra a leitura, e ele não volta — inclusive em

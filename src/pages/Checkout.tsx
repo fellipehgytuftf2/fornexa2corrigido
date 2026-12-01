@@ -13,7 +13,7 @@ import {
 import { PRECO_CHEIO_DA_OFERTA, conferirCupom, type Influenciador } from '../lib/cupons';
 
 /**
- * O checkout da FORNEXA (fornexa.site/checkout?plano=basico|premium).
+ * O checkout da FullEstoque (fullestoque.com.br/checkout?plano=basico|premium).
  *
  * Fica entre a landing e a Applyfy. Aqui a pessoa confere o plano, vê o
  * cupom e escreve os dados com calma. Depois ela segue para a
@@ -163,7 +163,7 @@ export default function Checkout() {
             <div className="w-9 h-9 rounded-md overflow-hidden bg-navy-900 flex items-center justify-center">
               <img src="/fornexa-logo.jpeg" alt="" className="w-full h-full object-cover scale-[2.8]" draggable={false} />
             </div>
-            <span className="font-display font-semibold text-lg tracking-tight">FORNEXA</span>
+            <span className="font-display font-semibold text-lg tracking-tight">FullEstoque</span>
           </div>
 
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-400">
@@ -274,7 +274,7 @@ export default function Checkout() {
 
               <p className="mt-4 flex items-start gap-2 text-xs text-slate-400 leading-relaxed">
                 <Mail className="w-4 h-4 text-gold shrink-0 mt-px" aria-hidden="true" />
-                Seu acesso é liberado neste e-mail. Use o mesmo quando for criar a sua conta na FORNEXA.
+                Seu acesso é liberado neste e-mail. Use o mesmo quando for criar a sua conta na FullEstoque.
               </p>
             </Etapa>
           </div>
@@ -334,7 +334,7 @@ export default function Checkout() {
                 </li>
                 <li className="flex items-center gap-3">
                   <CreditCard className="w-4 h-4 text-gold shrink-0" aria-hidden="true" />
-                  Seus dados de pagamento não passam pela FORNEXA
+                  Seus dados de pagamento não passam pela FullEstoque
                 </li>
               </ul>
             </div>

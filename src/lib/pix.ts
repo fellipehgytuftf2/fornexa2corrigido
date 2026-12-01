@@ -8,7 +8,7 @@
  * POR QUE ISSO NÃO PRECISA DE BANCO NEM DE GATEWAY
  *
  * Montar o texto não move dinheiro. Quem move é o app do banco do vendedor,
- * quando ele cola e confirma. O FORNEXA não toca no dinheiro em momento
+ * quando ele cola e confirma. O FullEstoque não toca no dinheiro em momento
  * nenhum — o PIX sai da conta do vendedor direto para a do fornecedor.
  *
  * É por isso que este era o degrau mais alto que dava para subir sem contrato
