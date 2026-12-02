@@ -76,6 +76,12 @@ interface SupplierOrder {
   devolucao_tentativas?: number | null;
   /** Como o Mercado Livre classifica o envio. `self_service` é o Flex. */
   ml_logistic_type?: string | null;
+  /**
+   * O código de autorização de hoje deste vendedor (coletas e devoluções).
+   * O motorista da coleta só leva o pacote com ele; quem decide se a venda
+   * sai por coleta ou agência é o Mercado Livre, e a etiqueta é a mesma.
+   */
+  codigo_do_dia_vendedor?: string | null;
   /** A trava de remetente barrou a última tentativa de baixar a etiqueta. */
   etiqueta_barrada?: boolean;
   /** Quando o fornecedor pôs este pedido na prateleira, por decisão dele. */
@@ -328,6 +334,57 @@ const formatDate = (value: string) =>
     hour: '2-digit',
     minute: '2-digit',
   });
+
+/**
+ * O código de autorização de hoje do vendedor deste pedido.
+ *
+ * Quem decide se a venda sai por coleta ou agência é o Mercado Livre, e a
+ * etiqueta das duas é idêntica. Então o código fica à mão em todo pedido que
+ * vai sair: na coleta, o motorista mostra um QR e pede o código; na agência,
+ * ele só não é usado. Sem código, o aviso já traz o WhatsApp do vendedor.
+ */
+function ColetaDoPedido({ order }: { order: SupplierOrder }) {
+  const vaiSair = ['pending', 'separating'].includes(order.status) && !order.cancelado_no_marketplace;
+
+  if (!vaiSair) return null;
+
+  if (order.codigo_do_dia_vendedor) {
+    return (
+      <button
+        type="button"
+        onClick={() => navigator.clipboard?.writeText(order.codigo_do_dia_vendedor ?? '')}
+        title="Copiar o código de autorização de hoje"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+      >
+        Código de hoje (coleta)
+        <span className="font-mono tracking-widest text-white">{order.codigo_do_dia_vendedor}</span>
+      </button>
+    );
+  }
+
+  const whatsapp = (order.vendedor_whatsapp ?? '').replace(/\D/g, '');
+  const mensagem = encodeURIComponent(
+    `Olá! Aqui é do fornecedor. Você tem pedido para sair hoje (${order.product_name}). ` +
+      'Mande o "Código de autorização de hoje" do Mercado Livre — se for coleta, sem ele o motorista não leva o pacote. ' +
+      'Pode colar direto em Pedidos no FullEstoque.'
+  );
+
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2 text-xs font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
+      Sem o código de hoje (precisa se for coleta)
+      {whatsapp && (
+        <a
+          href={`https://wa.me/55${whatsapp}?text=${mensagem}`}
+          target="_blank"
+          rel="noreferrer"
+          className="underline text-amber-200 hover:text-white"
+        >
+          cobrar no WhatsApp
+        </a>
+      )}
+    </span>
+  );
+}
 
 export default function SupplierPortal() {
   const navigate = useNavigate();
@@ -2051,6 +2108,10 @@ export default function SupplierPortal() {
                               <span className="text-xs text-slate-400">
                                 {LOGISTICA[order.ml_logistic_type]}
                               </span>
+                            )}
+
+                            {order.ml_logistic_type !== 'self_service' && (
+                              <ColetaDoPedido order={order} />
                             )}
 
                             {/* O código da separação, escrito por quem separa.
