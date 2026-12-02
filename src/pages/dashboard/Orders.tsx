@@ -736,7 +736,7 @@ export default function Orders() {
       {/* Coleta: sem o código de hoje, o motorista não leva os pacotes do
           fornecedor. Fica no topo, em todas as abas — menos em Devoluções,
           que já mostra o mesmo campo. */}
-      {enviaPorColeta !== undefined && orders.length > 0 && filtroRepasse !== 'devolucoes' && (
+      {enviaPorColeta !== undefined && filtroRepasse !== 'devolucoes' && (
         <ColetaDoDia
           enviaPorColeta={enviaPorColeta}
           aoMudar={setEnviaPorColeta}
