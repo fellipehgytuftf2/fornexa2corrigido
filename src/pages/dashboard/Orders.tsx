@@ -15,7 +15,6 @@ import {
 import { supabase } from '../../lib/supabase';
 import DevolucaoNoPedido, { Devolucao } from '../../components/dashboard/DevolucaoNoPedido';
 import CodigoDoDia from '../../components/dashboard/CodigoDoDia';
-import ColetaDoDia from '../../components/dashboard/ColetaDoDia';
 import FlexTransportadora from '../../components/dashboard/FlexTransportadora';
 import ParadosNoCD from '../../components/dashboard/ParadosNoCD';
 import RepasseNoPedido from '../../components/dashboard/RepasseNoPedido';
@@ -201,8 +200,6 @@ export default function Orders() {
    * levar isso como se fosse instrução.
    */
   const [ehAdmin, setEhAdmin] = useState(false);
-  // Coleta ou agência: null enquanto o vendedor não respondeu.
-  const [enviaPorColeta, setEnviaPorColeta] = useState<boolean | null | undefined>(undefined);
 
   /**
    * Quem está olhando.
@@ -454,12 +451,11 @@ export default function Orders() {
     if (usuarioAtual) {
       const { data: perfil } = await supabase
         .from('profiles')
-        .select('role, envia_por_coleta')
+        .select('role')
         .eq('id', usuarioAtual.id)
         .maybeSingle();
 
       setEhAdmin(perfil?.role === 'admin');
-      setEnviaPorColeta((perfil as { envia_por_coleta?: boolean | null } | null)?.envia_por_coleta ?? null);
     }
 
     // O WhatsApp do fornecedor não é mais buscado — nem a cópia em
@@ -698,6 +694,21 @@ export default function Orders() {
     [devolucoes]
   );
 
+  /**
+   * Pedidos que ainda vão sair do fornecedor. Os parados há mais de 5 dias não
+   * contam: já foram resolvidos por fora, e cobrar código por eles é barulho.
+   */
+  const pedidosParaSair = useMemo(() => {
+    const limite = Date.now() - 5 * 24 * 60 * 60 * 1000;
+
+    return orders.filter(
+      (pedido) =>
+        (pedido.status === 'pending' || pedido.status === 'separating') &&
+        pedido.ml_order_status !== 'cancelled' &&
+        new Date(pedido.created_at).getTime() > limite
+    ).length;
+  }, [orders]);
+
   const totalPaginas = Math.max(1, Math.ceil(pedidosVisiveis.length / PEDIDOS_POR_PAGINA));
 
   // Volta para a primeira sempre que a aba muda: sem isso, trocar de "A
@@ -733,15 +744,14 @@ export default function Orders() {
       {/* Antes da lista: é pedido que não anda enquanto não for resolvido. */}
       <FlexTransportadora />
 
-      {/* Coleta: sem o código de hoje, o motorista não leva os pacotes do
-          fornecedor. Fica no topo, em todas as abas — menos em Devoluções,
-          que já mostra o mesmo campo. */}
-      {enviaPorColeta !== undefined && filtroRepasse !== 'devolucoes' && (
-        <ColetaDoDia
-          enviaPorColeta={enviaPorColeta}
-          aoMudar={setEnviaPorColeta}
-          aoSalvarCodigo={loadOrders}
-        />
+      {/* Coleta: quem decide se a venda sai por coleta ou agência é o
+          Mercado Livre, venda a venda — nem o vendedor nem o fornecedor sabem
+          antes. O motorista da coleta só leva o pacote com o código de
+          autorização de hoje (o mesmo das devoluções), então todo vendedor
+          com pedido para sair manda o código. Na agência ele só não é usado.
+          Em Devoluções o mesmo campo já aparece. */}
+      {pedidosParaSair > 0 && filtroRepasse !== 'devolucoes' && (
+        <CodigoDoDia modo="coleta" aoSalvar={loadOrders} />
       )}
 
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

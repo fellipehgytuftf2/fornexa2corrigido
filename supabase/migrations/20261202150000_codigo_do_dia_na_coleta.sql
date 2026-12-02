@@ -11,49 +11,18 @@
 -- agência são idênticas, e o Mercado Livre manda as duas como `xd_drop_off`.
 -- Sem o código, o pedido fica no galpão, atrasa e vira cancelamento.
 --
--- O código também não sai pela API: chega só no app, e-mail e WhatsApp do
--- vendedor. Então quem sabe que é coleta é o vendedor, e quem tem o código é
--- ele. Esta migração:
---   1. guarda se o vendedor envia por coleta (ele responde uma vez);
---   2. mostra ao fornecedor, em cada pedido, se é coleta e o código de hoje;
---   3. cobra o código às 8h e às 10h de quem é coleta e tem pedido para sair.
+-- Quem decide se cada venda sai por coleta ou agência é o próprio Mercado
+-- Livre, venda a venda. O código não sai pela API: chega só no app, e-mail e
+-- WhatsApp do vendedor. Então todo vendedor com pedido para sair manda o
+-- código do dia — na agência ele só não é usado. Esta migração:
+--   1. mostra ao fornecedor, em cada pedido, o código de hoje do vendedor;
+--   2. cobra o código às 8h e às 10h de quem tem pedido para sair.
 
 -- ----------------------------------------------------------------------------
--- 1. Como o vendedor envia
+-- 1. O fornecedor vê o código de hoje em cada pedido
 -- ----------------------------------------------------------------------------
--- null = ainda não respondeu. A tela pergunta enquanto for null.
-
-alter table public.profiles
-  add column if not exists envia_por_coleta boolean;
-
-comment on column public.profiles.envia_por_coleta is
-  'true = o Mercado Livre coleta os pedidos no fornecedor (precisa do código do dia); false = agência/ponto; null = não respondeu.';
-
-create or replace function public.vendedor_define_coleta(p_coleta boolean)
-returns jsonb
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  if auth.uid() is null then
-    raise exception 'é preciso estar logado';
-  end if;
-
-  update public.profiles set envia_por_coleta = p_coleta where id = auth.uid();
-
-  return jsonb_build_object('ok', true, 'coleta', p_coleta);
-end;
-$$;
-
-revoke all on function public.vendedor_define_coleta(boolean) from public, anon;
-grant execute on function public.vendedor_define_coleta(boolean) to authenticated;
-
--- ----------------------------------------------------------------------------
--- 2. O fornecedor vê coleta e código em cada pedido
--- ----------------------------------------------------------------------------
--- A view é recriada a partir da definição atual, só acrescentando duas
--- colunas no fim — assim nada do que já existe muda de lugar.
+-- A view é recriada a partir da definição atual, só acrescentando uma
+-- coluna no fim — assim nada do que já existe muda de lugar.
 
 do $$
 declare
@@ -61,14 +30,14 @@ declare
 begin
   v_def := pg_get_viewdef('public.pedidos_do_fornecedor'::regclass, true);
 
-  if position('vendedor_coleta' in v_def) > 0 then
+  if position('codigo_do_dia_vendedor' in v_def) > 0 then
     return;
   end if;
 
   v_def := regexp_replace(
     v_def,
     '\s+FROM orders o\s',
-    E',\n    vendedor.envia_por_coleta AS vendedor_coleta,\n    codigo_hoje.codigo AS codigo_do_dia_vendedor\n   FROM orders o\n'
+    E',\n    codigo_hoje.codigo AS codigo_do_dia_vendedor\n   FROM orders o\n'
   );
 
   v_def := regexp_replace(
@@ -81,7 +50,7 @@ begin
 end $$;
 
 -- ----------------------------------------------------------------------------
--- 3. Cobrança: devolução esperando OU coleta com pedido para sair
+-- 2. Cobrança: devolução esperando OU pedido para sair
 -- ----------------------------------------------------------------------------
 
 create or replace function public.cobrar_codigo_do_dia()
@@ -112,9 +81,7 @@ begin
       -- eles seria barulho.
       select o.user_id, count(*) as qtd
       from public.orders o
-      join public.profiles p on p.id = o.user_id
-      where p.envia_por_coleta is true
-        and o.status in ('pending', 'separating')
+      where o.status in ('pending', 'separating')
         and o.ml_order_status is distinct from 'cancelled'
         and coalesce(o.ml_logistic_type, '') <> 'self_service'
         and o.created_at > now() - interval '5 days'
@@ -133,12 +100,12 @@ begin
   loop
     if r.coletas > 0 then
       v_titulo := case
-        when r.coletas = 1 then 'Mande o código de autorização de hoje: 1 pedido sai na coleta'
-        else format('Mande o código de autorização de hoje: %s pedidos saem na coleta', r.coletas)
+        when r.coletas = 1 then 'Mande o código de autorização de hoje: 1 pedido para sair'
+        else format('Mande o código de autorização de hoje: %s pedidos para sair', r.coletas)
       end;
       v_corpo :=
         'O Mercado Livre manda de manhã o "Código de autorização de hoje" (no app, e-mail e WhatsApp). ' ||
-        'Sem ele, o motorista da coleta não leva seus pacotes do fornecedor — o pedido atrasa e pode ser cancelado.' ||
+        'Quando a venda sai por coleta, o motorista só leva seus pacotes do fornecedor com ele — sem o código, o pedido atrasa e pode ser cancelado.' ||
         E'\n\n' ||
         'Cole o código em Pedidos assim que receber. Um código só vale para todas as coletas e devoluções de hoje.';
     else

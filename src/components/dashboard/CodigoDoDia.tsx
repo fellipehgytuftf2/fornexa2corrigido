@@ -85,9 +85,9 @@ export default function CodigoDoDia({
             {coleta ? (
               <>
                 Toda manhã o Mercado Livre avisa: <em>"Seu código é…"</em> (no app, e-mail e
-                WhatsApp). Cole aqui <strong>antes das 11h</strong>: sem ele, o motorista da
-                coleta não leva seus pacotes do fornecedor e o pedido atrasa. O mesmo código
-                vale para as devoluções.
+                WhatsApp). Cole aqui <strong>antes das 11h</strong>. Quando a venda sai por
+                coleta, o motorista só leva seus pacotes do fornecedor com ele — sem o código,
+                o pedido atrasa e pode ser cancelado. O mesmo código vale para as devoluções.
               </>
             ) : (
               <>
