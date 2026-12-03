@@ -196,8 +196,8 @@ const MOTIVO_DA_DEVOLUCAO: Record<string, string> = {
 
 const LOGISTICA: Record<string, string> = {
   self_service: 'Flex — entrega no mesmo dia',
-  drop_off: 'Levar à agência dos Correios ou ponto do Mercado Livre',
-  xd_drop_off: 'Levar ao ponto de coleta do Mercado Livre',
+  drop_off: 'Correios',
+  xd_drop_off: 'Agência ou coleta do Mercado Livre (quem decide é o Mercado Livre)',
   cross_docking: 'O Mercado Livre coleta no seu endereço',
   fulfillment: 'Full — o estoque já está com o Mercado Livre',
 };
@@ -2110,9 +2110,11 @@ export default function SupplierPortal() {
                               </span>
                             )}
 
-                            {order.ml_logistic_type !== 'self_service' && (
-                              <ColetaDoPedido order={order} />
-                            )}
+                            {/* Correios e Flex não usam o código do dia. */}
+                            {order.ml_logistic_type !== 'self_service' &&
+                              order.ml_logistic_type !== 'drop_off' && (
+                                <ColetaDoPedido order={order} />
+                              )}
 
                             {/* O código da separação, escrito por quem separa.
                                 Some junto quando o pacote volta, e é por ele

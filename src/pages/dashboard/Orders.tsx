@@ -93,6 +93,8 @@ interface Order {
    * Leonardo em 01/10.
    */
   ml_order_status?: string | null;
+  /** Como o Mercado Livre manda o pacote: `drop_off` = Correios, `self_service` = Flex. */
+  ml_logistic_type?: string | null;
   taxa_embalagem: number | null;
   dce_emitida_em: string | null;
   dce_emitida_pelo_sistema: boolean | null;
@@ -496,6 +498,7 @@ export default function Orders() {
         ml_shipment_id,
         ml_order_id,
         ml_order_status,
+        ml_logistic_type,
         taxa_embalagem,
         dce_emitida_em,
         dce_emitida_pelo_sistema,
@@ -695,7 +698,8 @@ export default function Orders() {
   );
 
   /**
-   * Pedidos que ainda vão sair do fornecedor. Os parados há mais de 5 dias não
+   * Pedidos que ainda vão sair do fornecedor por agência ou coleta do Mercado
+   * Livre. Os parados há mais de 5 dias não
    * contam: já foram resolvidos por fora, e cobrar código por eles é barulho.
    */
   const pedidosParaSair = useMemo(() => {
@@ -705,6 +709,10 @@ export default function Orders() {
       (pedido) =>
         (pedido.status === 'pending' || pedido.status === 'separating') &&
         pedido.ml_order_status !== 'cancelled' &&
+        // Correios e Flex não usam o código: só agência e coleta do Mercado
+        // Livre, que chegam iguais (`xd_drop_off`).
+        pedido.ml_logistic_type !== 'drop_off' &&
+        pedido.ml_logistic_type !== 'self_service' &&
         new Date(pedido.created_at).getTime() > limite
     ).length;
   }, [orders]);
