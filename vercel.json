@@ -32,6 +32,11 @@
       ],
       "destination": "https://fullestoque.com.br/$1",
       "permanent": true
+    },
+    {
+      "source": "/((?!api/|manutencao\\.html$|fornexa-logo\\.jpeg$|favicon).*)",
+      "destination": "/manutencao.html",
+      "permanent": false
     }
   ],
   "rewrites": [
