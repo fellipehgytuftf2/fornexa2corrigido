@@ -52,7 +52,7 @@
   ],
   "functions": {
     "api/ms-digital-sync.js": {
-      "maxDuration": 60
+      "maxDuration": 300
     }
   }
 }
