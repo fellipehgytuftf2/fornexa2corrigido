@@ -37,18 +37,23 @@ import { extrairViaLogin } from "./_lib/ms-digital/loginScrape.js";
 import { extrairViaFeedPublico, extrairViaLlmsTxt } from "./_lib/ms-digital/publicScrape.js";
 import { salvarNoSupabase, registrarRodada, registrarInicio } from "./_lib/ms-digital/supabase.js";
 
+// 300s é o máximo do plano Hobby com Fluid compute (era 60s). Em 08/12/2026 o
+// limite subiu no vercel.json, mas ESTE valor aqui dentro mandava mais: as
+// rodadas das 15h de 03, 05, 07 e 09/12 morreram nos 60s sem gravar o fim.
+// Nos dias lentos o login passava dos 40s, caía no feed público, e o feed
+// mais a gravação não cabiam no que sobrava.
 export const config = {
-  maxDuration: 60, // maximo permitido no plano Hobby do Vercel
+  maxDuration: 300,
 };
 
 // Teto real da função, com folga para responder antes de a Vercel cortar.
-const TETO_FUNCAO_MS = 55000;
+const TETO_FUNCAO_MS = 285000;
 // Quanto fica guardado para o que vem DEPOIS do login, se ele falhar: coletar
-// o feed público (~9s) e gravar o que mudou.
-const RESERVA_POS_LOGIN_MS = 15000;
-// O prazo do login, quando o orçamento permite. Era este valor antes e a
-// rodada de 14/09 mostrou que cabe.
-const PRAZO_LOGIN_MS = 40000;
+// o feed público e gravar o que mudou.
+const RESERVA_POS_LOGIN_MS = 90000;
+// O prazo do login. Num dia normal leva 30–40s; a folga é para o dia em que a
+// loja do fornecedor demora a abrir — antes ele desistia aos 40s.
+const PRAZO_LOGIN_MS = 150000;
 
 function comPrazo(promise, ms, mensagem) {
   let temporizador;
