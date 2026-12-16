@@ -32,11 +32,6 @@
       ],
       "destination": "https://fullestoque.com.br/$1",
       "permanent": true
-    },
-    {
-      "source": "/((?!api/|assets/|fornecedor|manutencao)[^.]*)",
-      "destination": "/manutencao.html",
-      "permanent": false
     }
   ],
   "rewrites": [
