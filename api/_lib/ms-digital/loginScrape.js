@@ -8,7 +8,7 @@
 
 import { htmlParaTexto, extrairCamposTexto, extrairDescricaoBreve, normalizarPeso } from "./parse.js";
 import { mapComLimite } from "./concurrency.js";
-import { URL_LOJA } from "./loja.js";
+import { LOJA, URL_LOJA } from "./loja.js";
 
 // Testado localmente: a loja parece serializar requisicoes da mesma sessao
 // (provavel lock de sessao do CodeIgniter no servidor) -- mais concorrencia
@@ -173,6 +173,12 @@ async function logarEObterCookies(email, senha) {
     // mobile e os links de login mudam de lugar
     await page.setViewport({ width: 1366, height: 900 });
     await page.goto(URL_LOJA, { waitUntil: "networkidle2", timeout: 30000 });
+    // Tela "Com quem voce deseja comprar?": entra no primeiro vendedor.
+    const urlVendedor = await page.evaluate(
+      (loja) => [...document.querySelectorAll("a[href]")].map((a) => a.href).find((h) => new RegExp(`/c/${loja}/\\d+$`).test(h)) || null,
+      LOJA
+    );
+    if (urlVendedor) await page.goto(urlVendedor, { waitUntil: "networkidle2", timeout: 30000 });
     await new Promise((r) => setTimeout(r, 800));
 
     try {
@@ -227,12 +233,36 @@ function cabecalhoCookie(cookies) {
     .join("; ");
 }
 
+async function lerPagina(url, headersCookie) {
+  const resposta = await fetch(url, { headers: { Cookie: headersCookie, "User-Agent": "Mozilla/5.0" } });
+  return resposta.text();
+}
+
+/**
+ * A loja do Rio abre em "Com quem voce deseja comprar?", e o catalogo fica um
+ * nivel abaixo, em /c/<loja>/<numero do vendedor>. A de Sao Paulo abria direto
+ * no catalogo. Aqui servem as duas.
+ */
 async function descobrirTokenDaLoja(headersCookie) {
-  const resposta = await fetch(URL_LOJA, { headers: { Cookie: headersCookie, "User-Agent": "Mozilla/5.0" } });
-  const texto = await resposta.text();
-  const m = texto.match(/carregar_produtos\/\d+\/[^/]+\/(\d+)/);
-  if (!m) throw new Error("token interno da loja nao encontrado na pagina inicial");
-  return m[1];
+  const padraoToken = /carregar_produtos(?:\\?\/)\d+(?:\\?\/)[^/\\]+(?:\\?\/)(\d+)/;
+  const inicial = await lerPagina(URL_LOJA, headersCookie);
+  const direto = inicial.match(padraoToken);
+  if (direto) return direto[1];
+
+  const vendedor = inicial.match(new RegExp(`/c/${LOJA}/(\\d+)["'?#]`));
+  if (vendedor) {
+    const doVendedor = (await lerPagina(`${URL_LOJA}/${vendedor[1]}`, headersCookie)).match(padraoToken);
+    if (doVendedor) return doVendedor[1];
+  }
+  throw new Error("token interno da loja nao encontrado na pagina inicial nem na do vendedor");
+}
+
+/** O token e publico; quem prova que o login valeu e o preco, que so aparece logado. */
+async function exigirPreco(token, headersCookie) {
+  const amostra = await buscarPaginaDeProdutos(1, token, headersCookie);
+  if (!amostra.some((p) => typeof p.preco === "number")) {
+    throw new Error("login nao liberou os precos nesta loja");
+  }
 }
 
 async function buscarPaginaDeProdutos(pagina, token, headersCookie) {
@@ -314,20 +344,30 @@ export async function extrairViaLogin(email, senha) {
   /**
    * Tenta sem navegador; se não der, sobe o Chromium como antes.
    *
-   * A validação é o token da loja: ele só aparece na página inicial para quem
-   * está logado. Um cookie de sessão que não autentica passaria pelo login e
-   * só quebraria lá na frente -- aqui ele é pego antes de desistir do
-   * navegador.
+   * A validação é o preço: só aparece para quem está logado. Um cookie de
+   * sessão que não autentica passaria pelo login e deixaria o catálogo inteiro
+   * sem custo -- aqui ele é pego antes.
    */
   const entrar = async () => {
+    const conferir = async (cookies) => {
+      const headersCookie = cabecalhoCookie(cookies);
+      const token = await descobrirTokenDaLoja(headersCookie);
+      await exigirPreco(token, headersCookie);
+      return { headersCookie, token };
+    };
+
+    let erroHttp;
     try {
-      const cookies = await logarPorHttp(email, senha);
-      const headers = cabecalhoCookie(cookies);
-      return { headersCookie: headers, token: await descobrirTokenDaLoja(headers) };
-    } catch {
-      const cookies = await logarEObterCookies(email, senha);
-      const headers = cabecalhoCookie(cookies);
-      return { headersCookie: headers, token: await descobrirTokenDaLoja(headers) };
+      return await conferir(await logarPorHttp(email, senha));
+    } catch (erro) {
+      erroHttp = erro;
+    }
+    try {
+      return await conferir(await logarEObterCookies(email, senha));
+    } catch (erro) {
+      // Os dois motivos vao para o registro: so o do navegador escondia o que
+      // de fato deu errado no login direto.
+      throw new Error(`por http: ${erroHttp.message}; pelo navegador: ${erro.message}`);
     }
   };
 

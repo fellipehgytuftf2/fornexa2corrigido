@@ -449,6 +449,14 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
     novos.push(linhaNova);
   }
 
+  // O PostgREST so aceita um lote em que todas as linhas tem os mesmos campos, e
+  // produto sem medida vem sem eles. Recusava o lote inteiro (21/12/2026, nos
+  // primeiros 66 produtos da loja do Rio).
+  const todosOsCampos = new Set(novos.flatMap((linha) => Object.keys(linha)));
+  for (const linha of novos) {
+    for (const campo of todosOsCampos) if (!(campo in linha)) linha[campo] = null;
+  }
+
   let criados = 0;
   if (novos.length) {
     await chamarSupabase(url, chave, "catalog_products", {
