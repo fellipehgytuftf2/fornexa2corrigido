@@ -10,3 +10,8 @@ export const URL_LOJA = `https://msdigitaldrop.com.br/c/${LOJA}`;
 // O numero do vendedor "Drop Rio de Janeiro", publico no endereco do catalogo.
 // Reserva para quando a pagina, aberta com o login do servidor, nao o mostra.
 export const VENDEDOR_PADRAO = "21968149888";
+
+// O CEP do galpao antigo, em Sao Paulo. Enquanto o cadastro do fornecedor ainda
+// estiver com ele, produto do Rio nao entra na vitrine: o vendedor anunciaria
+// com o remetente errado. Trocou o endereco no cadastro, a rodada seguinte libera.
+export const CEP_DO_GALPAO_ANTIGO = "01109010";

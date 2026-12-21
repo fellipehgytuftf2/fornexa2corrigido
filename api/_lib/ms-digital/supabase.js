@@ -24,6 +24,7 @@
 //     ou nao; quando estourava, a Vercel matava a funcao no meio e metade do
 //     catalogo ficava velha, sem ninguem saber qual metade.
 
+import { CEP_DO_GALPAO_ANTIGO } from "./loja.js";
 import { mapComLimite } from "./concurrency.js";
 import { chaveSecreta, urlDoProjeto } from "../chavesSupabase.js";
 
@@ -372,7 +373,7 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
   const fornecedores = await chamarSupabase(
     url,
     chave,
-    `suppliers?name=eq.${encodeURIComponent(NOME_FORNECEDOR)}&select=id&limit=1`
+    `suppliers?name=eq.${encodeURIComponent(NOME_FORNECEDOR)}&select=id,cep&limit=1`
   );
   if (!fornecedores.length) {
     throw new Error(
@@ -380,6 +381,13 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
     );
   }
   const supplierId = fornecedores[0].id;
+
+  // Sem custo, produto novo entra escondido e o escondido continua escondido.
+  // Entao segurar a vitrine e so nao levar o preco adiante nesta rodada.
+  const segurarVitrine = String(fornecedores[0].cep ?? "").replace(/\D/g, "") === CEP_DO_GALPAO_ANTIGO;
+  if (segurarVitrine) {
+    produtos = produtos.map((produto) => ({ ...produto, preco: null, preco_dropship: null }));
+  }
 
   const { linhas: existentes, temColunaId } = await lerExistentes(url, chave, supplierId);
 
@@ -419,6 +427,13 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
       if (custo === null && existente.indisponivel_no_fornecedor && campos.indisponivel_no_fornecedor === false) {
         delete campos.indisponivel_no_fornecedor;
         delete campos.stock;
+      }
+
+      // Desativado pelo admin fica desativado, e o estoque nao volta: e ele que
+      // reativa os anuncios no Mercado Livre.
+      if (existente.status === "inactive" && Number(existente.supplier_price) > 0) {
+        delete campos.stock;
+        delete campos.indisponivel_no_fornecedor;
       }
 
       const diferencas = apenasMudancas(campos, existente);
@@ -550,6 +565,7 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
     marcados_indisponiveis: sumiram.length - erroSumidos,
     ...(marcacaoSuspensa ? { marcacao_suspensa: marcacaoSuspensa } : {}),
     casamento_por_id: temColunaId,
+    ...(segurarVitrine ? { vitrine_segurada_ate_trocar_endereco: true } : {}),
     erros: erroAtualizacao + erroSumidos,
   };
 }

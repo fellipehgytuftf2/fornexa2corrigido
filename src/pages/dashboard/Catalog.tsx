@@ -11,6 +11,10 @@ import { supabase } from '../../lib/supabase';
 import { Product } from '../../types';
 import ProductModal from '../../components/dashboard/ProductModal';
 import EscolhaDeNicho from '../../components/dashboard/EscolhaDeNicho';
+import VitrineDeAmostra, {
+  PRODUTOS_DE_AMOSTRA,
+  type ProdutoDeAmostra,
+} from '../../components/dashboard/VitrineDeAmostra';
 import Pagination from '../../components/ui/pagination';
 
 /**
@@ -56,6 +60,8 @@ const PRODUTOS_POR_PAGINA = 12;
 
 export default function Catalog() {
   const [products, setProducts] = useState<Product[]>([]);
+  /** Só preenchida quando não há nenhum produto para vender. */
+  const [amostra, setAmostra] = useState<ProdutoDeAmostra[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
@@ -219,6 +225,13 @@ export default function Catalog() {
     );
 
     setProducts(formattedProducts);
+    setAmostra(
+      formattedProducts.length > 0
+        ? []
+        : ((data || []) as CatalogProductFromSupabase[])
+            .filter((product) => PRODUTOS_DE_AMOSTRA.includes(product.id))
+            .sort((a, b) => PRODUTOS_DE_AMOSTRA.indexOf(a.id) - PRODUTOS_DE_AMOSTRA.indexOf(b.id))
+    );
   };
 
   useEffect(() => {
@@ -428,10 +441,12 @@ export default function Catalog() {
         </button>
       </div>
 
+      {!loading && amostra.length > 0 && <VitrineDeAmostra produtos={amostra} />}
+
       {/* Quem escolheu nicho precisa saber que está vendo menos do que existe.
           Sem este aviso, "o catálogo tem poucos produtos" vira dúvida — e
           chamado de suporte pedindo de volta o que nunca saiu. */}
-      {nichoAtivo && nicho.length > 0 && selectedCategory === 'Todos' && (
+      {amostra.length === 0 && nichoAtivo && nicho.length > 0 && selectedCategory === 'Todos' && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-gold/10 border border-gold/30 px-4 py-2.5">
           <p className="text-sm text-navy-900 dark:text-white">
             Mostrando suas categorias: <strong>{nicho.join(', ')}</strong>
@@ -455,7 +470,7 @@ export default function Catalog() {
       {/* Barra única, sem cartão em volta: é ferramenta, não conteúdo. Os
           filtros são seletores em vez de botões porque a lista de categorias
           cresce com o catálogo, e uma fileira de botões estoura a linha. */}
-      <div className="flex flex-col lg:flex-row gap-3">
+      <div className={`flex flex-col lg:flex-row gap-3 ${amostra.length > 0 ? 'hidden' : ''}`}>
         <div className="relative flex-1 min-w-0">
           <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
 
@@ -499,7 +514,9 @@ export default function Catalog() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 -mt-2">
+      <div
+        className={`flex flex-wrap items-center gap-x-3 gap-y-1 -mt-2 ${amostra.length > 0 ? 'hidden' : ''}`}
+      >
         <p className="text-sm text-gray-500 dark:text-slate-400">
           {filteredProducts.length === products.length
             ? `${products.length} produto${products.length === 1 ? '' : 's'}`
@@ -616,7 +633,7 @@ export default function Catalog() {
             label="Páginas do catálogo"
           />
         </>
-      ) : (
+      ) : amostra.length > 0 ? null : (
         <div className="bg-white dark:bg-navy-800 rounded-xl border border-gray-200 dark:border-navy-700 p-16 text-center">
           <Package className="w-12 h-12 text-gray-300 dark:text-navy-600 mx-auto mb-4" />
 
