@@ -242,7 +242,7 @@ function apenasMudancas(campos, existente) {
  */
 async function lerExistentes(url, chave, supplierId) {
   const comuns =
-    "id,name,indisponivel_no_fornecedor,description,category,image_url,images,supplier_price,stock,altura_cm,largura_cm,comprimento_cm,peso_g";
+    "id,name,status,indisponivel_no_fornecedor,description,category,image_url,images,supplier_price,stock,altura_cm,largura_cm,comprimento_cm,peso_g";
   try {
     const linhas = await chamarSupabase(
       url,
@@ -410,19 +410,36 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
     const campos = montarCamposAtuais(produto);
 
     if (existente) {
+      const custo = campos.supplier_price ?? null;
+
+      // Escondido so volta para a vitrine com o custo confirmado nesta rodada.
+      // Sem isto, a leitura publica da loja do Rio (sem preco) reabriria produto
+      // com o custo antigo de Sao Paulo. O estoque fica de fora junto, porque e
+      // ele que reativa o anuncio no Mercado Livre.
+      if (custo === null && existente.indisponivel_no_fornecedor && campos.indisponivel_no_fornecedor === false) {
+        delete campos.indisponivel_no_fornecedor;
+        delete campos.stock;
+      }
+
       const diferencas = apenasMudancas(campos, existente);
+
+      // Entrou escondido por falta de custo (inativo com custo zero): quando o
+      // custo chega, libera. Quem o admin desativou tem custo, e nao entra aqui.
+      const liberar =
+        existente.status === "inactive" && Number(existente.supplier_price) === 0 && custo !== null && custo > 0;
 
       // Produto reconhecido pelo nome que ainda nao tem o id gravado: grava
       // agora, para o proximo renomeio nao criar duplicado.
       const precisaGravarId = temColunaId && produtoId && !existente.fornecedor_produto_id;
 
-      if (!diferencas && !precisaGravarId) {
+      if (!diferencas && !precisaGravarId && !liberar) {
         semMudanca += 1;
         continue;
       }
 
       const payload = { ...(diferencas ?? {}), updated_at: new Date().toISOString() };
       if (precisaGravarId) payload.fornecedor_produto_id = produtoId;
+      if (liberar) payload.status = "active";
 
       atualizacoes.push({ id: existente.id, campos: payload });
       continue;
