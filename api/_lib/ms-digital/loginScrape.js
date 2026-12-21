@@ -8,8 +8,8 @@
 
 import { htmlParaTexto, extrairCamposTexto, extrairDescricaoBreve, normalizarPeso } from "./parse.js";
 import { mapComLimite } from "./concurrency.js";
+import { URL_LOJA } from "./loja.js";
 
-const URL_LOJA = "https://msdigitaldrop.com.br/c/dropshippingsp";
 // Testado localmente: a loja parece serializar requisicoes da mesma sessao
 // (provavel lock de sessao do CodeIgniter no servidor) -- mais concorrencia
 // nao acelera e chegou a piorar. Mantido baixo so para nao desperdicar
