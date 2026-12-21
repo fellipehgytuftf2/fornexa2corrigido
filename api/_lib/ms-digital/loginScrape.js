@@ -8,7 +8,7 @@
 
 import { htmlParaTexto, extrairCamposTexto, extrairDescricaoBreve, normalizarPeso } from "./parse.js";
 import { mapComLimite } from "./concurrency.js";
-import { LOJA, URL_LOJA } from "./loja.js";
+import { LOJA, URL_LOJA, VENDEDOR_PADRAO } from "./loja.js";
 
 // Testado localmente: a loja parece serializar requisicoes da mesma sessao
 // (provavel lock de sessao do CodeIgniter no servidor) -- mais concorrencia
@@ -254,14 +254,20 @@ async function descobrirTokenDaLoja(headersCookie) {
     const doVendedor = (await lerPagina(`${URL_LOJA}/${vendedor[1]}`, headersCookie)).match(padraoToken);
     if (doVendedor) return doVendedor[1];
   }
-  throw new Error("token interno da loja nao encontrado na pagina inicial nem na do vendedor");
+  return VENDEDOR_PADRAO;
 }
 
 /** O token e publico; quem prova que o login valeu e o preco, que so aparece logado. */
 async function exigirPreco(token, headersCookie) {
   const amostra = await buscarPaginaDeProdutos(1, token, headersCookie);
   if (!amostra.some((p) => typeof p.preco === "number")) {
-    throw new Error("login nao liberou os precos nesta loja");
+    const conta = await lerPagina(`${URL_LOJA}/minha_conta/${token}`, headersCookie).catch(() => "");
+    const semAcesso = /n[aã]o tem acesso a este cat/i.test(conta);
+    throw new Error(
+      semAcesso
+        ? "a conta entrou, mas nao tem acesso a este catalogo (liberar com a loja)"
+        : `login nao liberou os precos nesta loja (${amostra.length} produtos lidos, ${/\bSair\b/.test(conta) ? "conta logada" : "conta nao logada"})`
+    );
   }
 }
 
