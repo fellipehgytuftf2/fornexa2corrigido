@@ -238,6 +238,7 @@ export default function ProductModal({ product, onClose }: ProductModalProps) {
     endereco: PartesDoEndereco;
     cepDoFornecedor: string | null;
     origemNoEnvio: string | null;
+    mudouDe: string | null;
   } | null>(null);
   const [publishedPermalink, setPublishedPermalink] = useState('');
 
@@ -678,6 +679,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
           endereco: (corpoDoErro.endereco_em_partes ?? {}) as PartesDoEndereco,
           cepDoFornecedor: (corpoDoErro.cep_do_fornecedor as string) ?? null,
           origemNoEnvio: (corpoDoErro.origem_no_envio as string) ?? null,
+          mudouDe: (corpoDoErro.mudou_de as string) ?? null,
         });
         return;
       }
@@ -1512,6 +1514,7 @@ Compre com segurança: enviamos com código de rastreio e acompanhamento até a 
           endereco={precisaDeclararOrigem.endereco}
           cepDoFornecedor={precisaDeclararOrigem.cepDoFornecedor}
           origemNoEnvio={precisaDeclararOrigem.origemNoEnvio}
+          mudouDe={precisaDeclararOrigem.mudouDe}
           onCancelar={() => setPrecisaDeclararOrigem(null)}
           onDeclarado={() => {
             setPrecisaDeclararOrigem(null);

@@ -37,6 +37,7 @@ import { supabase } from '../lib/supabase';
 import { useFuncionalidades } from '../lib/funcionalidades';
 import BarraDeFaturamento from '../components/conquistas/BarraDeFaturamento';
 import AvisoDeConexaoMl from '../components/dashboard/AvisoDeConexaoMl';
+import AvisoTrocaDeEndereco from '../components/dashboard/AvisoTrocaDeEndereco';
 
 interface NavigationSubItem {
   path: string;
@@ -888,6 +889,7 @@ export default function DashboardLayout() {
         {!naAreaAdmin && <AvisoDeConexaoMl />}
 
         <main className="p-4 sm:p-6 bg-gray-50 dark:bg-navy-900 min-h-[calc(100vh-4rem)]">
+          {!naAreaAdmin && <AvisoTrocaDeEndereco />}
           {isAdminOnlyRoute && checkingRole
             ? renderCheckingPermission()
             : shouldBlockAdminRoute

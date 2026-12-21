@@ -442,7 +442,7 @@ Deno.serve(async (req: Request) => {
   // 1. Quem chamou é fornecedor?
   const { data: supplier, error: supplierError } = await admin
     .from('suppliers')
-    .select('id, name, company_name, cep, city, state')
+    .select('id, name, company_name, cep, city, state, endereco_mudou_em, cidade_anterior')
     .eq('auth_user_id', caller.id)
     .maybeSingle();
 
@@ -639,8 +639,19 @@ Deno.serve(async (req: Request) => {
   //
   // O CEP entra na condição mesmo sem ser comparado: sem ele o cadastro do
   // fornecedor está pela metade, e endereço pela metade não trava despacho.
+  // Venda feita antes de o galpão mudar sai do endereço antigo, e está certa: o
+  // Mercado Livre congelou a origem na hora da venda e ninguém muda mais.
+  const vendaDeAntesDaMudanca = Boolean(
+    cidadeDeOrigem &&
+      supplier.endereco_mudou_em &&
+      supplier.cidade_anterior &&
+      new Date(pedido.created_at) < new Date(supplier.endereco_mudou_em) &&
+      mesmaCidade(cidadeDeOrigem, supplier.cidade_anterior)
+  );
+
   const origemErrada = Boolean(
     cidadeDeOrigem &&
+      !vendaDeAntesDaMudanca &&
       supplier.city &&
       supplier.cep &&
       !mesmaCidade(cidadeDeOrigem, supplier.city)

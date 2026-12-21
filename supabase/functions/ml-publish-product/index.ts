@@ -178,7 +178,7 @@ async function conferirRemetente(
 ): Promise<{ status: number; corpo: Record<string, unknown> } | null> {
   const { data: fornecedor } = await supabase
     .from("suppliers")
-    .select("id, name, company_name, cep, logradouro, numero, bairro, complemento, city, state")
+    .select("id, name, company_name, cep, logradouro, numero, bairro, complemento, city, state, endereco_mudou_em, cidade_anterior")
     .eq("id", supplierId)
     .maybeSingle();
 
@@ -260,9 +260,36 @@ async function conferirRemetente(
 
   const { data: declaracao } = await supabase
     .from("origem_declarada")
-    .select("user_id, declarada_em")
+    .select("user_id, supplier_id, cep, declarada_em")
     .eq("user_id", vendedorId)
     .maybeSingle();
+
+  // O galpão mudou e ele ainda não confirmou o endereço novo.
+  //
+  // Vem antes de olhar o envio, e não grava nada: o último envio dele saiu do
+  // galpão antigo porque era o certo na época. Marcar isso como desmentido
+  // travaria até o pagamento dos pedidos que já estão em andamento.
+  const soNumeros = (texto: unknown) => String(texto ?? "").replace(/\D/g, "");
+  const declarouOCepAtual =
+    declaracao?.supplier_id === supplierId && soNumeros(declaracao?.cep) === soNumeros(fornecedor.cep);
+
+  if (fornecedor.endereco_mudou_em && !declarouOCepAtual) {
+    return {
+      status: 428,
+      corpo: {
+        error:
+          `O fornecedor mudou para ${fornecedor.city}/${fornecedor.state}. Troque o endereço ` +
+          "de origem no Mercado Livre e confirme o CEP novo antes de publicar.",
+        precisa_declarar_origem: true,
+        mudou_de: fornecedor.cidade_anterior ?? "outra cidade",
+        endereco_em_partes: partesDoEndereco,
+        supplier_id: fornecedor.id,
+        fornecedor: fornecedor.company_name || fornecedor.name,
+        endereco_do_fornecedor: enderecoDoFornecedor,
+        cep_do_fornecedor: fornecedor.cep,
+      },
+    };
+  }
 
   const declarouDepoisDoEnvio = Boolean(
     declaracao?.declarada_em &&

@@ -11,6 +11,9 @@ interface Props {
   cepDoFornecedor: string | null;
   /** De onde os envios dele saíram, quando já houve venda provando o erro. */
   origemNoEnvio?: string | null;
+  /** A cidade do galpão antigo, quando o fornecedor mudou de endereço. */
+  mudouDe?: string | null;
+  rotuloDoBotao?: string;
   onCancelar: () => void;
   /** Chamado depois que a declaração foi aceita — a publicação segue daqui. */
   onDeclarado: () => void;
@@ -46,6 +49,8 @@ export default function DeclararOrigem({
   endereco,
   cepDoFornecedor,
   origemNoEnvio,
+  mudouDe,
+  rotuloDoBotao = 'Já configurei, publicar',
   onCancelar,
   onDeclarado,
 }: Props) {
@@ -84,10 +89,17 @@ export default function DeclararOrigem({
         <div className="p-6">
           <p className="font-semibold text-navy-900 dark:text-white text-lg flex items-center gap-2">
             <MapPin className="w-5 h-5 text-amber-500" aria-hidden="true" />
-            Antes de publicar, configure o remetente
+            {mudouDe
+              ? 'Troque o endereço no Mercado Livre'
+              : 'Antes de publicar, configure o remetente'}
           </p>
 
-          {origemNoEnvio ? (
+          {mudouDe ? (
+            <p className="text-sm text-gray-600 dark:text-slate-300 mt-2 leading-relaxed">
+              O galpão do fornecedor saiu de <strong>{mudouDe}</strong>. Suas encomendas
+              agora partem do endereço abaixo, e é para lá que as devoluções voltam.
+            </p>
+          ) : origemNoEnvio ? (
             <div className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 px-4 py-3 mt-3">
               <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
 
@@ -118,7 +130,11 @@ export default function DeclararOrigem({
                 Configurações → Meu perfil → Endereços
               </strong>
             </li>
-            <li>Cadastre o endereço acima como origem dos seus envios</li>
+            <li>
+              {mudouDe
+                ? 'Troque a origem dos seus envios pelo endereço acima'
+                : 'Cadastre o endereço acima como origem dos seus envios'}
+            </li>
             <li>Confirme abaixo o CEP que você cadastrou</li>
           </ol>
 
@@ -153,7 +169,7 @@ export default function DeclararOrigem({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors"
             >
               {salvando && <Loader2 className="w-4 h-4 animate-spin" />}
-              Já configurei, publicar
+              {rotuloDoBotao}
             </button>
 
             <button
