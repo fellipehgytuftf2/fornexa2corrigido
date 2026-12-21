@@ -329,6 +329,35 @@ export async function registrarInicio() {
   }
 }
 
+/** Mais da metade do catalogo disponivel sumindo de uma vez, e nao so um punhado. */
+export function quedaBrusca(sumiriam, disponiveisAntes) {
+  return sumiriam >= 30 && sumiriam > disponiveisAntes / 2;
+}
+
+/** Aviso no painel de cada admin. Falhar aqui nao derruba a sincronizacao. */
+async function avisarQuedaBrusca(url, chave, { sumiriam, disponiveis_antes, lidos }) {
+  try {
+    const admins = await chamarSupabase(url, chave, "profiles?role=eq.admin&select=id");
+    if (!admins?.length) return;
+    await chamarSupabase(url, chave, "avisos", {
+      method: "POST",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify(
+        admins.map((admin) => ({
+          titulo: "A loja do fornecedor encolheu de repente",
+          corpo:
+            `A sincronização leu só ${lidos} produtos, e ${sumiriam} dos ${disponiveis_antes} disponíveis sumiriam do catálogo. ` +
+            "Nada foi escondido. Confira com a MS Digital se a loja mudou de endereço ou saiu do ar.",
+          alvo_user_id: admin.id,
+          tipo: "catalogo-queda-brusca",
+        }))
+      ),
+    });
+  } catch {
+    // o registro da rodada ja guarda marcacao_suspensa
+  }
+}
+
 export async function salvarNoSupabase(produtos, opcoes = {}) {
   // marcarIndisponiveis so deve ficar false em testes com uma amostra pequena --
   // numa rodada de verdade (com o catalogo inteiro), precisa ficar true (padrao)
@@ -450,18 +479,34 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
   // indisponivel todo produto que nao esta na amostra, o que seria errado.
   let sumiram = [];
   let erroSumidos = 0;
+  let marcacaoSuspensa = null;
   if (marcarIndisponiveis) {
     sumiram = existentes.filter((p) => {
       if (p.indisponivel_no_fornecedor) return false;
       if (p.fornecedor_produto_id && idsEncontradosHoje.has(String(p.fornecedor_produto_id))) return false;
       return !nomesEncontradosHoje.has(chaveDoNome(p.name));
     });
+
+    // Queda brusca nao e produto saindo: e a loja que mudou, caiu ou respondeu
+    // pela metade. Em 19/12/2026 a loja foi de 858 para 3 e esta rotina
+    // escondeu 460 produtos de uma vez, sem avisar ninguem. Agora ela para,
+    // nao marca nada e avisa o admin.
+    const disponiveisAntes = existentes.filter((p) => !p.indisponivel_no_fornecedor).length;
+    if (quedaBrusca(sumiram.length, disponiveisAntes)) {
+      marcacaoSuspensa = { sumiriam: sumiram.length, disponiveis_antes: disponiveisAntes, lidos: produtos.length };
+      sumiram = [];
+      await avisarQuedaBrusca(url, chave, marcacaoSuspensa);
+    }
+
     await mapComLimite(sumiram, CONCORRENCIA_GRAVACAO, async (p) => {
       try {
         await chamarSupabase(url, chave, `catalog_products?id=eq.${p.id}`, {
           method: "PATCH",
           headers: { Prefer: "return=minimal" },
-          body: JSON.stringify({ indisponivel_no_fornecedor: true, updated_at: new Date().toISOString() }),
+          // O estoque zera junto: quem pausa o anuncio no Mercado Livre olha so
+          // o estoque. Sem isto o produto sumia do catalogo e o anuncio seguia
+          // vendendo o que o fornecedor nao tem.
+          body: JSON.stringify({ indisponivel_no_fornecedor: true, stock: 0, updated_at: new Date().toISOString() }),
         });
       } catch {
         erroSumidos++;
@@ -478,6 +523,7 @@ export async function salvarNoSupabase(produtos, opcoes = {}) {
     atualizados: atualizacoes.length - erroAtualizacao,
     sem_mudanca: semMudanca,
     marcados_indisponiveis: sumiram.length - erroSumidos,
+    ...(marcacaoSuspensa ? { marcacao_suspensa: marcacaoSuspensa } : {}),
     casamento_por_id: temColunaId,
     erros: erroAtualizacao + erroSumidos,
   };

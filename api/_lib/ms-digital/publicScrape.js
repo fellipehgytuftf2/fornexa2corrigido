@@ -1,5 +1,5 @@
 // Caminho 2 (sem login): le o feed publico em markdown (catalogo.md) da loja
-// dropshippingsp. Nao tem preco de dropship (o feed publico nao expoe), mas
+// (ver loja.js). Nao tem preco de dropship (o feed publico nao expoe), mas
 // preenche preco_varejo a partir do catalogo publico da loja de varejo.
 //
 // Caminho 3 (ultimo recurso): descobre a URL do catalogo a partir do
@@ -7,8 +7,9 @@
 
 import { extrairCamposTexto, extrairPreco, extrairDescricaoBreve } from "./parse.js";
 import { mapComLimite } from "./concurrency.js";
+import { LOJA, URL_LOJA } from "./loja.js";
 
-const BASE_URL = "https://msdigitaldrop.com.br/c/dropshippingsp";
+const BASE_URL = URL_LOJA;
 const CATALOGO_URL = `${BASE_URL}/catalogo.md`;
 const CATALOGO_URL_VAREJO = "https://msdigitaldrop.com.br/c/varejosp/catalogo.md";
 const LLMS_TXT_URL = "https://msdigitaldrop.com.br/llms.txt";
@@ -205,7 +206,7 @@ export async function extrairViaFeedPublico() {
 // URL padrao (catalogo.md) mude no futuro.
 export async function extrairViaLlmsTxt() {
   const texto = await buscarTexto(LLMS_TXT_URL);
-  const m = texto.match(/https:\/\/msdigitaldrop\.com\.br\/c\/dropshippingsp\/catalogo\.md/);
+  const m = texto.match(new RegExp(`https://msdigitaldrop\\.com\\.br/c/${LOJA}/catalogo\\.md`));
   const urlCatalogo = m ? m[0] : CATALOGO_URL;
   return rasparCatalogoPublico(urlCatalogo);
 }
