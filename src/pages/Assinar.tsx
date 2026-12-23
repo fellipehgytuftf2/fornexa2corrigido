@@ -253,7 +253,7 @@ export default function Assinar() {
                     </a>
                   ) : (
                     <div className="w-full py-3 rounded-lg border border-dashed border-slate-600 text-slate-500 text-sm text-center">
-                      Checkout ainda não configurado
+                      Vendas pausadas no momento
                     </div>
                   )}
                 </div>

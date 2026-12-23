@@ -144,6 +144,24 @@ export default function Checkout() {
   const erroDe = (campo: Campo) => (tocados[campo] ? erros[campo] : undefined);
   const marcar = (campo: Campo) => () => setTocados((atual) => ({ ...atual, [campo]: true }));
 
+  // Sem link de pagamento não há o que preencher: avisa antes do formulário.
+  if (!plano.checkout) {
+    return (
+      <div className="min-h-screen bg-navy-950 text-white flex items-center justify-center px-6">
+        <div className="max-w-sm text-center">
+          <Lock className="w-10 h-10 text-gold mx-auto" aria-hidden="true" />
+          <h1 className="mt-6 font-display text-2xl font-semibold">Vendas pausadas no momento</h1>
+          <p className="mt-3 text-sm text-slate-400 leading-relaxed">
+            Novas assinaturas voltam em breve. Se você já é cliente, seu acesso continua normal.
+          </p>
+          <Link to="/login" className="mt-6 inline-block text-sm text-gold hover:underline">
+            Entrar na minha conta
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative min-h-screen bg-navy-950 text-white overflow-hidden">
       <div className="absolute inset-0 grid-pattern opacity-30" aria-hidden="true" />
